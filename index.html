@@ -244,9 +244,22 @@
 
     <!-- HISTÓRICO LOCAL -->
     <section class="bg-app-card border border-app-border rounded-3xl p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-display text-base font-extrabold text-white">Histórico de Simulações</h2>
-        <button type="button" onclick="clearHistory()" class="text-xs text-slate-400 hover:text-rose-400 transition cursor-pointer">Limpar histórico</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-export-backup" type="button" title="Baixar cópia de segurança dos seus dados"
+                  class="inline-flex items-center gap-1.5 bg-app-bg hover:bg-app-cardHover border border-app-border hover:border-amber-500/40 text-slate-300 hover:text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition cursor-pointer">
+            <span>⬇️</span>
+            <span data-i18n="backupExport">Salvar Backup</span>
+          </button>
+          <button id="btn-import-backup" type="button" title="Restaurar dados de um arquivo de backup"
+                  class="inline-flex items-center gap-1.5 bg-app-bg hover:bg-app-cardHover border border-app-border hover:border-amber-500/40 text-slate-300 hover:text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition cursor-pointer">
+            <span>⬆️</span>
+            <span data-i18n="backupImport">Restaurar</span>
+          </button>
+          <input type="file" id="input-import-backup" accept=".json,application/json" class="hidden" />
+          <button type="button" onclick="clearHistory()" class="text-xs text-slate-400 hover:text-rose-400 transition cursor-pointer pl-1">Limpar histórico</button>
+        </div>
       </div>
       <div id="history-list" class="space-y-2 text-xs text-slate-400">
         <p class="italic">Nenhuma simulação salva ainda.</p>
@@ -608,6 +621,11 @@ Simule também: ${window.location.href}`;
           if (saved.rate !== undefined) document.getElementById('yield-rate').value = saved.rate.toFixed(2);
         }
       } catch {}
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t(key)) el.textContent = t(key);
+      });
+
       calculate();
       renderHistory();
     });
@@ -768,7 +786,12 @@ Simule também: ${window.location.href}`;
         toastSaved: 'Simulação salva no histórico local!',
         toastHistCleared: 'Histórico limpo.',
         unnamedItem: 'Compra sem nome',
-        thisPurchase: 'Esta compra'
+        thisPurchase: 'Esta compra',
+        backupExport: 'Salvar Backup',
+        backupImport: 'Restaurar',
+        backupSaved: '✅ Backup baixado! Guarde o arquivo no WhatsApp ou Google Drive.',
+        backupRestored: '✅ Backup restaurado com sucesso!',
+        backupInvalid: '❌ Arquivo inválido. Selecione um backup oficial (.json).'
       },
       en: {
         htmlLang: 'en',
@@ -857,7 +880,12 @@ Simule também: ${window.location.href}`;
         toastSaved: 'Simulation saved to local history!',
         toastHistCleared: 'History cleared.',
         unnamedItem: 'Unnamed purchase',
-        thisPurchase: 'This purchase'
+        thisPurchase: 'This purchase',
+        backupExport: 'Save Backup',
+        backupImport: 'Restore',
+        backupSaved: '✅ Backup downloaded! Save the file on WhatsApp or Google Drive.',
+        backupRestored: '✅ Backup restored successfully!',
+        backupInvalid: '❌ Invalid file. Please select an official backup (.json).'
       },
       es: {
         htmlLang: 'es',
@@ -946,7 +974,17 @@ Simule também: ${window.location.href}`;
         toastSaved: '¡Simulación guardada en el historial local!',
         toastHistCleared: 'Historial limpio.',
         unnamedItem: 'Compra sin nombre',
-        thisPurchase: 'Esta compra'
+        thisPurchase: 'Esta compra',
+        backupExport: 'Guardar Copia',
+        backupImport: 'Restaurar',
+        backupSaved: '✅ ¡Copia descargada! Guarda el archivo en WhatsApp o Google Drive.',
+        backupRestored: '✅ ¡Copia restaurada con éxito!',
+        backupInvalid: '❌ Archivo no válido. Selecciona una copia oficial (.json).',
+        backupExport: 'Salvar Backup',
+        backupImport: 'Restaurar',
+        backupSaved: '✅ Backup baixado! Guarde o arquivo no WhatsApp ou Google Drive.',
+        backupRestored: '✅ Backup restaurado com sucesso!',
+        backupInvalid: '❌ Arquivo inválido. Selecione um backup oficial (.json).'
       }
     };
 
@@ -1123,6 +1161,11 @@ Simule também: ${window.location.href}`;
       const okL = document.querySelector('#legal-modal button[onclick="closeLegal()"].bg-amber-500');
       if (okL) okL.textContent = t('legalBtnOk');
 
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t(key)) el.textContent = t(key);
+      });
+
       calculate();
       renderHistory();
     }
@@ -1135,6 +1178,72 @@ Simule também: ${window.location.href}`;
     document.addEventListener('DOMContentLoaded', () => {
       applyLanguage(currentLang);
     });
+
+
+    // =========================================================================
+    // BACKUP E RESTAURAÇÃO MANUAL EM JSON (localStorage)
+    // =========================================================================
+    (function() {
+      const btnExport = document.getElementById('btn-export-backup');
+      const btnImport = document.getElementById('btn-import-backup');
+      const inputImport = document.getElementById('input-import-backup');
+      if (!btnExport || !btnImport || !inputImport) return;
+
+      btnExport.addEventListener('click', () => {
+        const snapshot = {};
+        [STORAGE_KEY, HISTORY_KEY, LANG_KEY].forEach(k => {
+          const val = localStorage.getItem(k);
+          if (val !== null) snapshot[k] = val;
+        });
+
+        const payload = {
+          app: 'Vale-a-Pena',
+          version: '1.0',
+          exportedAt: new Date().toISOString(),
+          data: snapshot
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `backup-vale-a-pena-${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        showToast(t('backupSaved'));
+      });
+
+      btnImport.addEventListener('click', () => inputImport.click());
+
+      inputImport.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || parsed.app !== 'Vale-a-Pena' || typeof parsed.data !== 'object') {
+              throw new Error('Formato inválido');
+            }
+            Object.entries(parsed.data).forEach(([k, v]) => {
+              if (typeof v === 'string') localStorage.setItem(k, v);
+            });
+            showToast(t('backupRestored'));
+            setTimeout(() => window.location.reload(), 1000);
+          } catch (err) {
+            showToast(t('backupInvalid'));
+          } finally {
+            inputImport.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+    })();
 
   </script>
 </body>
