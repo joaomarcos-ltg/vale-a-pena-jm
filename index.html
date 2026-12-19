@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Vale a Pena? — Preço x Horas de Vida | João Marcos</title>
-  <meta name="description" content="Converta o preço de qualquer produto em horas e dias de vida trabalhados. Simulador 100% offline, gratuito e sem cadastro." />
+  <meta name="description" content="Converta o preço de qualquer produto em horas e dias de vida trabalhados. Simulador gratuito, sem cadastro e com processamento local no seu navegador." />
   <meta name="theme-color" content="#070D19" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,8 +46,13 @@
     }
     details summary::-webkit-details-marker { display: none; }
     details[open] .chevron-icon { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .animate-pulse { animation: none !important; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
   </style>
-  <!-- Segurança Anti-Cópia (padrão Cofrinho) -->
+  <!-- Segurança Anti-Cópia (desestímulo à cópia casual) -->
   <style id="enterprise-shield-style">
     body, button, div, span, p, h1, h2, h3, h4, a, label, summary {
       -webkit-user-select: none;
@@ -67,36 +72,36 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-400 selection:text-slate-950">
 
   <!-- BARRA SUPERIOR DE NAVEGAÇÃO (PADRÃO COFRINHO JM) -->
-  <nav class="sticky top-0 z-30 bg-app-bg/90 backdrop-blur-md border-b border-app-border">
+  <nav class="sticky top-0 z-30 bg-app-bg/90 backdrop-blur-md border-b border-app-border" aria-label="Navegação principal">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 min-h-16 py-2 sm:py-0 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3">
         <div class="relative w-10 h-10 rounded-full bg-app-card border border-amber-500/40 flex items-center justify-center overflow-hidden shadow-md shadow-amber-500/10 shrink-0">
-          <img src="img/jm-whats.jpeg" alt="João Marcos" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('jm-avatar-fallback').style.display='flex';" />
+          <img src="jm-whats.jpeg" alt="João Marcos" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('jm-avatar-fallback').style.display='flex';" />
           <span id="jm-avatar-fallback" style="display:none;" class="w-full h-full items-center justify-center font-display font-extrabold text-amber-400 text-sm">JM</span>
         </div>
         <div>
           <span class="font-display font-bold text-white text-sm sm:text-base tracking-tight block leading-tight">João Marcos</span>
-          <span class="text-[10px] font-semibold uppercase tracking-widest text-amber-400/90 block">Coordenador de Infra em TIC</span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-amber-400/90 block" data-i18n="navSub">Coordenador de Infra em TIC</span>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 ml-auto shrink-0">
         <div id="lang-switcher" class="inline-flex items-center bg-app-card border border-app-border rounded-xl p-0.5 text-[10px] sm:text-[11px] font-bold shrink-0" role="group" aria-label="Idioma">
-          <button type="button" data-lang="pt" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer">PT</button>
-          <button type="button" data-lang="en" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer">EN</button>
-          <button type="button" data-lang="es" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer">ES</button>
+          <button type="button" data-lang="pt" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">PT</button>
+          <button type="button" data-lang="en" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">EN</button>
+          <button type="button" data-lang="es" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">ES</button>
         </div>
 
         <button id="btn-open-manual" type="button" onclick="openManual()" title="Manual e Guia de Funções"
-                class="inline-flex items-center gap-1.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-amber-300 hover:text-amber-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
-          <span>📖</span>
-          <span class="hidden sm:inline">Manual</span>
+                class="inline-flex items-center gap-1.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-amber-300 hover:text-amber-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+          <span aria-hidden="true">📖</span>
+          <span class="hidden sm:inline" data-i18n="navManual">Manual</span>
         </button>
 
         <button id="btn-open-install" type="button" onclick="openInstallModal()"
-                class="inline-flex items-center gap-1.5 gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-xs px-3 py-2 rounded-xl shadow-md shadow-amber-500/15 transition cursor-pointer">
-          <span>📲</span>
-          <span>Instalar App</span>
+                class="inline-flex items-center gap-1.5 gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-xs px-3 py-2 rounded-xl shadow-md shadow-amber-500/15 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+          <span aria-hidden="true">📲</span>
+          <span data-i18n="navInstall">Instalar App</span>
         </button>
       </div>
     </div>
@@ -107,71 +112,71 @@
     <!-- CABEÇALHO -->
     <header class="text-center space-y-3 pt-2 pb-2">
       <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Educação Financeira • 100% Offline
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+        <span data-i18n="badge">Educação Financeira • Processamento Local</span>
       </div>
       <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
         Vale a <span class="gold-gradient-text">Pena?</span>
       </h1>
-      <p class="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-        Descubra quantas <strong class="text-slate-200">horas e dias de vida trabalhados</strong> uma compra realmente custa — e quanto esse valor renderia se ficasse guardado.
+      <p class="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed" data-i18n-html="heroSubtitle">
+        Descubra quantas <strong class="text-white">horas e dias de vida trabalhados</strong> uma compra realmente custa — e quanto esse valor renderia se ficasse guardado.
       </p>
     </header>
 
     <!-- PASSO 1: SUA HORA DE TRABALHO -->
-    <section class="bg-app-card border border-app-border rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+    <section class="bg-app-card border border-app-border rounded-3xl p-5 sm:p-6 shadow-xl space-y-4" aria-labelledby="step1-heading">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Passo 1 • Base de Cálculo</span>
-          <h2 class="font-display text-lg font-extrabold text-white">Quanto vale a sua hora?</h2>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400" data-i18n="step1Eyebrow">Passo 1 • Base de Cálculo</span>
+          <h2 id="step1-heading" class="font-display text-lg font-extrabold text-white" data-i18n="step1Title">Quanto vale a sua hora?</h2>
         </div>
         <div class="text-right">
-          <span class="text-[10px] uppercase text-slate-400 block">Valor da sua hora</span>
-          <span id="hourly-rate-display" class="font-display font-extrabold text-xl text-emerald-400">R$ 0,00/h</span>
+          <span class="text-[10px] uppercase text-slate-300 block" data-i18n="hourlyRateLabel">Valor da sua hora</span>
+          <span id="hourly-rate-display" class="font-display font-extrabold text-xl text-emerald-400" aria-live="polite">R$ 0,00/h</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label for="salary" class="block text-xs font-semibold text-slate-300 mb-1.5">Salário / Renda Líquida Mensal (R$)</label>
-          <input id="salary" type="number" step="0.01" min="0" placeholder="Ex: 3500"
-                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
+          <label for="salary" class="block text-xs font-semibold text-slate-200 mb-1.5" data-i18n="salaryLabel">Salário / Renda Líquida Mensal (R$)</label>
+          <input id="salary" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ex: 3500"
+                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
         </div>
         <div>
-          <label for="hours-month" class="block text-xs font-semibold text-slate-300 mb-1.5">Horas Trabalhadas no Mês</label>
-          <input id="hours-month" type="number" step="1" min="1" value="176"
-                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
+          <label for="hours-month" class="block text-xs font-semibold text-slate-200 mb-1.5" data-i18n="hoursLabel">Horas Trabalhadas no Mês</label>
+          <input id="hours-month" type="number" inputmode="numeric" step="1" min="1" max="744" value="176"
+                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
           <div class="flex gap-2 mt-2">
-            <button type="button" onclick="setHours(160)" class="flex-1 py-1.5 rounded-lg bg-app-bg hover:bg-app-cardHover border border-app-border text-[11px] font-semibold text-slate-300 transition cursor-pointer">160h (40h/sem)</button>
-            <button type="button" onclick="setHours(176)" class="flex-1 py-1.5 rounded-lg bg-app-bg hover:bg-app-cardHover border border-app-border text-[11px] font-semibold text-slate-300 transition cursor-pointer">176h (8h/dia)</button>
-            <button type="button" onclick="setHours(220)" class="flex-1 py-1.5 rounded-lg bg-app-bg hover:bg-app-cardHover border border-app-border text-[11px] font-semibold text-slate-300 transition cursor-pointer">220h (CLT)</button>
+            <button type="button" onclick="setHours(160)" class="flex-1 py-1.5 rounded-lg bg-app-bg hover:bg-app-cardHover border border-app-border text-[11px] font-semibold text-slate-200 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" data-i18n="btn160">160h (40h/sem)</button>
+            <button type="button" onclick="setHours(176)" class="flex-1 py-1.5 rounded-lg bg-app-bg hover:bg-app-cardHover border border-app-border text-[11px] font-semibold text-slate-200 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" data-i18n="btn176">176h (8h/dia)</button>
+            <button type="button" onclick="setHours(220)" class="flex-1 py-1.5 rounded-lg bg-app-bg hover:bg-app-cardHover border border-app-border text-[11px] font-semibold text-slate-200 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" data-i18n="btn220">220h (CLT)</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PASSO 2: A COMPRA -->
-    <section class="bg-app-card border border-app-border rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+    <section class="bg-app-card border border-app-border rounded-3xl p-5 sm:p-6 shadow-xl space-y-4" aria-labelledby="step2-heading">
       <div>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Passo 2 • Simulação</span>
-        <h2 class="font-display text-lg font-extrabold text-white">O que você está pensando em comprar?</h2>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400" data-i18n="step2Eyebrow">Passo 2 • Simulação</span>
+        <h2 id="step2-heading" class="font-display text-lg font-extrabold text-white" data-i18n="step2Title">O que você está pensando em comprar?</h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="sm:col-span-2">
-          <label for="item-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Nome do Item (opcional)</label>
-          <input id="item-name" type="text" placeholder="Ex: Smartphone novo, tênis, jantar especial..."
-                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
+          <label for="item-name" class="block text-xs font-semibold text-slate-200 mb-1.5" data-i18n="itemNameLabel">Nome do Item (opcional)</label>
+          <input id="item-name" type="text" maxlength="80" placeholder="Ex: Smartphone novo, tênis, jantar especial..."
+                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
         </div>
         <div>
-          <label for="item-price" class="block text-xs font-semibold text-slate-300 mb-1.5">Valor Total da Compra (R$)</label>
-          <input id="item-price" type="number" step="0.01" min="0" placeholder="Ex: 1200"
-                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
+          <label for="item-price" class="block text-xs font-semibold text-slate-200 mb-1.5" data-i18n="itemPriceLabel">Valor Total da Compra (R$)</label>
+          <input id="item-price" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ex: 1200"
+                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
         </div>
         <div>
-          <label for="installments" class="block text-xs font-semibold text-slate-300 mb-1.5">Parcelamento</label>
-          <select id="installments" class="w-full bg-app-bg border border-app-border focus:border-amber-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition">
-            <option value="1">À vista (1x)</option>
+          <label for="installments" class="block text-xs font-semibold text-slate-200 mb-1.5" data-i18n="installmentsLabel">Parcelamento</label>
+          <select id="installments" class="w-full bg-app-bg border border-app-border focus:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50 rounded-xl px-4 py-3 text-white text-sm outline-none transition">
+            <option value="1" data-i18n="cashOption">À vista (1x)</option>
             <option value="2">2x</option>
             <option value="3">3x</option>
             <option value="4">4x</option>
@@ -184,85 +189,103 @@
           </select>
         </div>
         <div>
-          <label for="yield-rate" class="block text-xs font-semibold text-slate-300 mb-1.5">Rendimento mensal estimado (% a.m.)</label>
-          <input id="yield-rate" type="number" step="0.05" min="0" value="0.85"
-                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
+          <label for="yield-rate" class="block text-xs font-semibold text-slate-200 mb-1.5" data-i18n="yieldRateLabel">Rendimento mensal estimado (% a.m.)</label>
+          <input id="yield-rate" type="number" inputmode="decimal" step="0.05" min="0" max="50" value="0.85"
+                 class="w-full bg-app-bg border border-app-border focus:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50 rounded-xl px-4 py-3 text-white text-sm outline-none transition" />
         </div>
         <div class="flex items-end">
-          <button type="button" onclick="saveToHistory()" class="w-full gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-sm py-3 px-4 rounded-xl transition cursor-pointer shadow-lg shadow-amber-500/15">
+          <button type="button" onclick="saveToHistory()" class="w-full gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-sm py-3 px-4 rounded-xl transition cursor-pointer shadow-lg shadow-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300" data-i18n="btnSaveHistory">
             💾 Salvar no Histórico
           </button>
         </div>
       </div>
+      <p id="validation-msg" class="hidden text-xs font-semibold text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3.5 py-2" role="alert"></p>
     </section>
 
     <!-- RESULTADO EM TEMPO REAL -->
-    <section id="result-section" class="bg-app-card border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
+    <section id="result-section" class="bg-app-card border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5" aria-live="polite">
       <div class="text-center space-y-1">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Impacto Real na Sua Vida</span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400" data-i18n="impactEyebrow">Impacto Real na Sua Vida</span>
         <p id="result-headline" class="font-display text-2xl sm:text-4xl font-extrabold text-white">
           0 horas e 0 min
         </p>
-        <p id="result-sub" class="text-xs sm:text-sm text-slate-400">Informe seu salário e o valor da compra acima para ver o impacto.</p>
+        <p id="result-sub" class="text-xs sm:text-sm text-slate-300">Informe seu salário e o valor da compra acima para ver o impacto.</p>
       </div>
 
       <!-- Barra de Comprometimento do Salário -->
       <div>
         <div class="flex justify-between text-xs font-semibold mb-1.5">
-          <span class="text-slate-300">Comprometimento do salário mensal</span>
+          <span class="text-slate-200" data-i18n="salaryPctLabel">Comprometimento do salário (valor total)</span>
           <span id="pct-salary" class="text-amber-300 font-bold">0%</span>
         </div>
-        <div class="w-full h-3 bg-app-bg rounded-full overflow-hidden border border-app-border">
+        <div class="w-full h-3 bg-app-bg rounded-full overflow-hidden border border-app-border" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pct-progressbar">
           <div id="pct-bar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-500 transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="bg-app-bg border border-app-border rounded-2xl p-4">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Dias de Trabalho (8h)</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block" data-i18n="resDaysLabel">Dias de Trabalho (8h)</span>
           <span id="res-days" class="font-display text-xl font-extrabold text-white mt-1 block">0 dias</span>
         </div>
         <div class="bg-app-bg border border-app-border rounded-2xl p-4">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Parcela Mensal</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block" data-i18n="resInstLabel">Parcela Mensal</span>
           <span id="res-installment" class="font-display text-xl font-extrabold text-amber-300 mt-1 block">R$ 0,00</span>
         </div>
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">Se guardasse por 12 meses</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block" data-i18n="resYieldLabel">Se guardasse por 12 meses</span>
           <span id="res-yield" class="font-display text-xl font-extrabold text-emerald-400 mt-1 block">R$ 0,00</span>
         </div>
       </div>
 
+      <!-- Metodologia resumida e transparente -->
+      <details class="bg-app-bg border border-app-border rounded-2xl px-4 py-3 text-xs text-slate-300">
+        <summary class="flex items-center justify-between gap-2 cursor-pointer font-semibold text-amber-300 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-lg">
+          <span data-i18n="methodSummaryTitle">ℹ️ Como os cálculos são feitos (Metodologia)</span>
+          <svg class="chevron-icon w-4 h-4 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <ul class="mt-2.5 pt-2.5 border-t border-app-border space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed" data-i18n-html="methodList">
+          <li><strong>Valor da hora:</strong> renda líquida mensal ÷ horas trabalhadas no mês.</li>
+          <li><strong>Horas de trabalho:</strong> valor total da compra ÷ valor da sua hora.</li>
+          <li><strong>Dias úteis equivalentes:</strong> horas necessárias ÷ 8 horas por dia.</li>
+          <li><strong>Comprometimento salarial:</strong> considera o <em>valor total da compra</em> em relação ao salário mensal (a parcela mensal é exibida separadamente).</li>
+          <li><strong>Custo de oportunidade (12 meses):</strong> simulação por juros compostos (<code>Valor × (1 + taxa)¹²</code>), sem considerar impostos, taxas, inflação ou garantia de retorno.</li>
+        </ul>
+      </details>
+
       <div class="flex flex-col sm:flex-row gap-3">
-        <button type="button" onclick="copySummary()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer flex items-center justify-center gap-2">
+        <button type="button" onclick="copySummary()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" data-i18n="btnCopySummary">
           📤 Copiar Resumo para WhatsApp
         </button>
-        <button type="button" onclick="clearInputs()" class="sm:w-auto bg-app-bg hover:bg-app-cardHover border border-app-border text-slate-300 font-semibold text-sm py-3 px-5 rounded-xl transition cursor-pointer">
+        <button type="button" onclick="clearInputs()" class="sm:w-auto bg-app-bg hover:bg-app-cardHover border border-app-border text-slate-200 font-semibold text-sm py-3 px-5 rounded-xl transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" data-i18n="btnClear">
           Limpar
         </button>
       </div>
     </section>
 
     <!-- HISTÓRICO LOCAL -->
-    <section class="bg-app-card border border-app-border rounded-3xl p-5 sm:p-6 space-y-4">
+    <section class="bg-app-card border border-app-border rounded-3xl p-5 sm:p-6 space-y-4" aria-labelledby="history-heading">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-display text-base font-extrabold text-white">Histórico de Simulações</h2>
+        <h2 id="history-heading" class="font-display text-base font-extrabold text-white" data-i18n="historyTitle">Histórico de Simulações</h2>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-export-backup" type="button" title="Baixar cópia de segurança dos seus dados"
-                  class="inline-flex items-center gap-1.5 bg-app-bg hover:bg-app-cardHover border border-app-border hover:border-amber-500/40 text-slate-300 hover:text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition cursor-pointer">
-            <span>⬇️</span>
+                  class="inline-flex items-center gap-1.5 bg-app-bg hover:bg-app-cardHover border border-app-border hover:border-amber-500/40 text-slate-200 hover:text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+            <span aria-hidden="true">⬇️</span>
             <span data-i18n="backupExport">Salvar Backup</span>
           </button>
           <button id="btn-import-backup" type="button" title="Restaurar dados de um arquivo de backup"
-                  class="inline-flex items-center gap-1.5 bg-app-bg hover:bg-app-cardHover border border-app-border hover:border-amber-500/40 text-slate-300 hover:text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition cursor-pointer">
-            <span>⬆️</span>
+                  class="inline-flex items-center gap-1.5 bg-app-bg hover:bg-app-cardHover border border-app-border hover:border-amber-500/40 text-slate-200 hover:text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+            <span aria-hidden="true">⬆️</span>
             <span data-i18n="backupImport">Restaurar</span>
           </button>
           <input type="file" id="input-import-backup" accept=".json,application/json" class="hidden" />
-          <button type="button" onclick="clearHistory()" class="text-xs text-slate-400 hover:text-rose-400 transition cursor-pointer pl-1">Limpar histórico</button>
+          <button type="button" onclick="clearHistory()" class="text-xs text-slate-300 hover:text-rose-400 transition cursor-pointer pl-1 focus-visible:outline-none focus-visible:underline" data-i18n="btnClearHistory">Limpar histórico</button>
         </div>
       </div>
-      <div id="history-list" class="space-y-2 text-xs text-slate-400">
-        <p class="italic">Nenhuma simulação salva ainda.</p>
+      <div id="history-list" class="space-y-2 text-xs text-slate-300">
+        <p class="italic text-slate-400">Nenhuma simulação salva ainda.</p>
       </div>
     </section>
   </main>
@@ -272,132 +295,126 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-app-border">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-app-bg border border-amber-500/40 overflow-hidden shrink-0">
-            <img src="img/jm-whats.jpeg" alt="João Marcos" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+            <img src="jm-whats.jpeg" alt="João Marcos" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
           <div>
-            <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-400">Idealização &amp; Desenvolvimento</span>
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-400" data-i18n="footerEyebrow">Idealização &amp; Desenvolvimento</span>
             <h3 class="font-display text-lg font-extrabold text-white">João Marcos</h3>
-            <p class="text-xs text-slate-400">Coordenador de Infra em TIC</p>
+            <p class="text-xs text-slate-400" data-i18n="navSub">Coordenador de Infra em TIC</p>
           </div>
         </div>
-        <p class="text-[11px] text-slate-400 bg-app-bg border border-app-border px-3.5 py-2 rounded-xl">
-          🔒 Seus dados ficam armazenados localmente no navegador do seu dispositivo, sem exigir cadastro, login ou senha.
+        <p class="text-[11px] text-slate-300 bg-app-bg border border-app-border px-3.5 py-2.5 rounded-xl shrink-0 max-w-xs leading-relaxed" data-i18n="storageNotice">
+          🔒 Seus dados ficam neste navegador e neste dispositivo. Limpar os dados do navegador pode apagar seu histórico. Utilize o backup para conservar suas simulações.
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <a href="https://wa.me/5514998602147?text=Ol%C3%A1%20Jo%C3%A3o%20Marcos!%20Testei%20o%20simulador%20Vale%20a%20Pena%3F" target="_blank" rel="noopener noreferrer"
-           class="flex items-center justify-center gap-2 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition">
+           class="flex items-center justify-center gap-2 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
           💬 WhatsApp: (14) 99860-2147
         </a>
         <a href="mailto:tecnologias@sisttech.com.br"
-           class="flex items-center justify-center gap-2 bg-app-bg hover:bg-app-cardHover border border-app-border text-amber-300 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition">
+           class="flex items-center justify-center gap-2 bg-app-bg hover:bg-app-cardHover border border-app-border text-amber-300 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
           ✉️ tecnologias@sisttech.com.br
         </a>
       </div>
 
-      <div class="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
-        <span>João Marcos • Coordenador de Infra em TIC © 2026 • Todos os direitos reservados</span>
+      <div class="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span data-i18n="rights">João Marcos • Coordenador de Infra em TIC © 2026 • Todos os direitos reservados</span>
         <div class="flex flex-wrap items-center justify-center gap-2.5 font-medium">
-          <button type="button" data-legal="lgpd" class="legal-trigger text-amber-400 hover:text-amber-300 cursor-pointer">LGPD</button>
-          <span>•</span>
-          <button type="button" data-legal="termos" class="legal-trigger hover:text-amber-300 cursor-pointer">Termos de Uso</button>
-          <span>•</span>
-          <button type="button" data-legal="privacidade" class="legal-trigger hover:text-amber-300 cursor-pointer">Política de Privacidade</button>
-          <span>•</span>
-          <button type="button" data-legal="cookies" class="legal-trigger hover:text-amber-300 cursor-pointer">Política de Cookies</button>
+          <button type="button" data-legal="lgpd" class="legal-trigger text-amber-400 hover:text-amber-300 cursor-pointer focus-visible:outline-none focus-visible:underline">LGPD</button>
+          <span aria-hidden="true">•</span>
+          <button type="button" data-legal="termos" class="legal-trigger hover:text-amber-300 cursor-pointer focus-visible:outline-none focus-visible:underline" data-i18n="legalTerms">Termos de Uso</button>
+          <span aria-hidden="true">•</span>
+          <button type="button" data-legal="privacidade" class="legal-trigger hover:text-amber-300 cursor-pointer focus-visible:outline-none focus-visible:underline" data-i18n="legalPrivacy">Política de Privacidade</button>
+          <span aria-hidden="true">•</span>
+          <button type="button" data-legal="cookies" class="legal-trigger hover:text-amber-300 cursor-pointer focus-visible:outline-none focus-visible:underline" data-i18n="legalCookies">Política de Cookies</button>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- MODAL LEGAL -->
-  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
     <div class="w-full max-w-xl max-h-[85vh] flex flex-col bg-app-card border border-amber-500/35 rounded-2xl shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-app-border flex items-center justify-between">
         <h3 id="legal-modal-title" class="font-display font-bold text-base text-white">Conformidade Legal</h3>
-        <button type="button" onclick="closeLegal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer">✕</button>
+        <button type="button" onclick="closeLegal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" aria-label="Fechar">✕</button>
       </div>
       <div id="legal-modal-body" class="p-5 overflow-y-auto text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed"></div>
       <div class="px-5 py-3 border-t border-app-border flex justify-end">
-        <button type="button" onclick="closeLegal()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">Ciente e Fechar</button>
+        <button type="button" onclick="closeLegal()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300" data-i18n="legalBtnOk">Ciente e Fechar</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL INSTALAR APP (PWA) -->
-  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="w-full max-w-md bg-app-card border border-amber-500/35 rounded-2xl shadow-2xl p-6 space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="font-display font-extrabold text-lg text-white">Instalar App no Celular</h3>
-          <p class="text-xs text-slate-400">Crie um atalho na tela inicial para abrir em tela cheia.</p>
+          <h3 id="install-modal-title" class="font-display font-extrabold text-lg text-white" data-i18n="installTitle">Instalar App no Celular</h3>
+          <p class="text-xs text-slate-300" data-i18n="installSub">Crie um atalho na tela inicial para abrir em tela cheia.</p>
         </div>
-        <button type="button" onclick="closeInstallModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer">✕</button>
+        <button type="button" onclick="closeInstallModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" aria-label="Fechar">✕</button>
       </div>
       <div class="space-y-3 text-xs text-slate-300">
         <div class="bg-app-bg border border-app-border rounded-xl p-3">
           <p class="font-bold text-amber-300 mb-1">🤖 Android (Chrome)</p>
-          <p class="text-slate-400">Toque nos <strong class="text-slate-200">3 pontinhos (⋮)</strong> → <strong class="text-slate-200">Instalar aplicativo</strong> ou <strong class="text-slate-200">Adicionar à tela inicial</strong>.</p>
+          <p class="text-slate-300" data-i18n-html="installAndroid">Toque nos <strong class="text-white">3 pontinhos (⋮)</strong> → <strong class="text-white">Instalar aplicativo</strong> ou <strong class="text-white">Adicionar à tela inicial</strong>.</p>
         </div>
         <div class="bg-app-bg border border-app-border rounded-xl p-3">
           <p class="font-bold text-amber-300 mb-1">🍎 iPhone / iPad (Safari)</p>
-          <p class="text-slate-400">Toque em <strong class="text-slate-200">Compartilhar</strong> → <strong class="text-slate-200">Adicionar à Tela de Início</strong>.</p>
+          <p class="text-slate-300" data-i18n-html="installIos">Toque em <strong class="text-white">Compartilhar</strong> → <strong class="text-white">Adicionar à Tela de Início</strong>.</p>
         </div>
       </div>
-      <button type="button" onclick="closeInstallModal()" class="w-full gold-gradient-bg text-slate-950 font-display font-extrabold text-sm py-2.5 rounded-xl cursor-pointer">Entendi!</button>
+      <button type="button" onclick="closeInstallModal()" class="w-full gold-gradient-bg text-slate-950 font-display font-extrabold text-sm py-2.5 rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300" data-i18n="installBtnOk">Entendi!</button>
     </div>
   </div>
 
-
-  <!-- MODAL MANUAL DO APLICATIVO (PADRÃO COFRINHO) -->
+  <!-- MODAL MANUAL DO APLICATIVO -->
   <div id="manual-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title">
     <div class="w-full max-w-2xl max-h-[90vh] flex flex-col bg-app-card border border-amber-500/35 rounded-3xl shadow-2xl overflow-hidden">
-      <!-- Cabeçalho Fixo -->
       <div class="px-5 sm:px-6 py-4 border-b border-app-border bg-app-bg/70 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl gold-gradient-bg text-slate-950 font-display font-extrabold flex items-center justify-center shadow-sm shrink-0">
-            📖
-          </div>
+          <div class="w-10 h-10 rounded-2xl gold-gradient-bg text-slate-950 font-display font-extrabold flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">📖</div>
           <div>
-            <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-400">Guia Oficial • João Marcos</span>
-            <h3 id="manual-modal-title" class="font-display text-base sm:text-lg font-extrabold text-white">Manual do Aplicativo — Como Funciona</h3>
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-400">Guia Oficial • João Marcos — Coordenador de Infra em TIC</span>
+            <h3 id="manual-modal-title" class="font-display text-base sm:text-lg font-extrabold text-white" data-i18n="manualTitle">Manual do Aplicativo — Como Funciona</h3>
           </div>
         </div>
-        <button type="button" onclick="closeManual()" class="w-9 h-9 rounded-xl bg-app-card hover:bg-app-cardHover border border-app-border text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer" aria-label="Fechar manual">✕</button>
+        <button type="button" onclick="closeManual()" class="w-9 h-9 rounded-xl bg-app-card hover:bg-app-cardHover border border-app-border text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400" aria-label="Fechar manual">✕</button>
       </div>
 
-      <!-- Conteúdo Rolável -->
       <div class="p-5 sm:p-6 overflow-y-auto text-xs sm:text-sm text-slate-300 space-y-5 leading-relaxed">
         <section class="bg-app-bg border border-amber-500/30 rounded-2xl p-4 space-y-2">
-          <h4 class="font-display font-extrabold text-amber-300 text-sm">🎯 Objetivo</h4>
-          <p class="text-slate-400">Ajudar você a frear compras por impulso, transformando o preço frio em R$ no seu <strong class="text-slate-200">tempo real de trabalho</strong> (horas e dias úteis de 8h) e no <strong class="text-slate-200">custo de oportunidade</strong>.</p>
+          <h4 class="font-display font-extrabold text-amber-300 text-sm" data-i18n="manualObjTitle">🎯 Objetivo</h4>
+          <p class="text-slate-300" data-i18n-html="manualObjText">Ajudar você a frear compras por impulso, transformando o preço frio em R$ no seu <strong class="text-white">tempo real de trabalho</strong> (horas e dias úteis de 8h) e no <strong class="text-white">custo de oportunidade</strong>.</p>
         </section>
 
         <section class="space-y-2">
-          <h4 class="font-display font-extrabold text-white text-sm">⚙️ Como Usar (3 Passos)</h4>
-          <ol class="list-decimal pl-5 space-y-1.5 text-slate-400">
-            <li>Informe seu <strong class="text-slate-200">salário líquido mensal</strong> e escolha sua carga horária (<code class="text-amber-300">160h</code>, <code class="text-amber-300">176h</code>, <code class="text-amber-300">220h</code> ou personalizada).</li>
-            <li>Digite o <strong class="text-slate-200">nome e o valor da compra</strong> (à vista ou parcelada em até 24x).</li>
-            <li>Analise o painel de impacto: <strong class="text-slate-200">horas/dias trabalhados</strong>, % do seu salário do mês e quanto o dinheiro renderia se ficasse guardado por 12 meses.</li>
+          <h4 class="font-display font-extrabold text-white text-sm" data-i18n="manualStepsTitle">⚙️ Como Usar (3 Passos)</h4>
+          <ol class="list-decimal pl-5 space-y-1.5 text-slate-300">
+            <li data-i18n-html="manualStep1">Informe seu <strong class="text-white">salário líquido mensal</strong> e escolha sua carga horária (<code class="text-amber-300">160h</code>, <code class="text-amber-300">176h</code>, <code class="text-amber-300">220h</code> ou personalizada).</li>
+            <li data-i18n-html="manualStep2">Digite o <strong class="text-white">nome e o valor da compra</strong> (à vista ou parcelada em até 24x).</li>
+            <li data-i18n-html="manualStep3">Analise o painel de impacto: <strong class="text-white">horas/dias trabalhados</strong>, % do seu salário do mês e quanto o dinheiro renderia se ficasse guardado por 12 meses.</li>
           </ol>
         </section>
 
         <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="bg-app-bg border border-app-border rounded-2xl p-3.5 space-y-1">
-            <p class="font-display font-bold text-emerald-400 text-xs sm:text-sm">🔒 100% Offline &amp; Privado</p>
-            <p class="text-xs text-slate-400">Nenhum dado salarial ou histórico sai do seu celular ou PC. Tudo fica salvo apenas no navegador (<code class="text-slate-300">localStorage</code>), sem cadastro ou senha.</p>
+            <p class="font-display font-bold text-emerald-400 text-xs sm:text-sm" data-i18n="manualPrivTitle">🔒 Processamento Local &amp; Backup</p>
+            <p class="text-xs text-slate-300" data-i18n-html="manualPrivText">Seus dados ficam apenas neste navegador (<code class="text-amber-200">localStorage</code>), sem cadastro ou servidor. Limpar os dados do navegador apaga seu histórico — use o botão <strong>Salvar Backup</strong> para guardar uma cópia.</p>
           </div>
           <div class="bg-app-bg border border-app-border rounded-2xl p-3.5 space-y-1">
-            <p class="font-display font-bold text-amber-300 text-xs sm:text-sm">📤 Compartilhe no WhatsApp</p>
-            <p class="text-xs text-slate-400">Use o botão <strong class="text-slate-200">Copiar Resumo</strong> para enviar o cálculo para o parceiro, família ou amigos antes de decidir pela compra.</p>
+            <p class="font-display font-bold text-amber-300 text-xs sm:text-sm" data-i18n="manualShareTitle">📤 Compartilhe no WhatsApp</p>
+            <p class="text-xs text-slate-300" data-i18n-html="manualShareText">Use o botão <strong class="text-white">Copiar Resumo</strong> para enviar o cálculo para o parceiro, família ou amigos. Ao compartilhar, as informações copiadas saem do dispositivo por sua iniciativa.</p>
           </div>
         </section>
       </div>
 
-      <!-- Rodapé Fixo -->
       <div class="px-5 sm:px-6 py-3.5 border-t border-app-border bg-app-bg/70 shrink-0">
-        <button type="button" onclick="closeManual()" class="w-full gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-sm py-3 rounded-xl shadow-md shadow-amber-500/15 transition cursor-pointer">
+        <button type="button" onclick="closeManual()" class="w-full gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-sm py-3 rounded-xl shadow-md shadow-amber-500/15 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300" data-i18n="manualBtnOk">
           Entendi, vamos simular!
         </button>
       </div>
@@ -405,311 +422,26 @@
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none transition-all duration-300 bg-app-card border border-amber-500/40 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl"></div>
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none transition-all duration-300 bg-app-card border border-amber-500/40 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl max-w-[92vw] text-center"></div>
 
   <script>
+    const IS_LTG = false;
     const OWNER_NAME = "João Marcos — Coordenador de Infra em TIC";
     const OWNER_CONTACT = "tecnologias@sisttech.com.br | WhatsApp (14) 99860-2147";
     const STORAGE_KEY = "vale_a_pena_state_v1";
     const HISTORY_KEY = "vale_a_pena_history_v1";
+    const LANG_KEY = "vale_a_pena_lang_v1";
 
-    const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v || 0);
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0');
-      t.classList.add('opacity-100');
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => {
-        t.classList.remove('opacity-100');
-        t.classList.add('opacity-0');
-      }, 2800);
-    }
-
-    function openManual() {
-      const m = document.getElementById('manual-modal');
-      if (!m) return;
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeManual() {
-      const m = document.getElementById('manual-modal');
-      if (!m) return;
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function openInstallModal() {
-      const m = document.getElementById('install-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeInstallModal() {
-      const m = document.getElementById('install-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function setHours(h) {
-      document.getElementById('hours-month').value = h;
-      calculate();
-    }
-
-    function calculate() {
-      const salary = parseFloat(document.getElementById('salary').value) || 0;
-      const hoursMonth = parseFloat(document.getElementById('hours-month').value) || 176;
-      const price = parseFloat(document.getElementById('item-price').value) || 0;
-      const inst = parseInt(document.getElementById('installments').value, 10) || 1;
-      const rate = (parseFloat(document.getElementById('yield-rate').value) || 0) / 100;
-
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ salary, hoursMonth, rate: rate * 100 }));
-
-      const hourlyRate = hoursMonth > 0 ? salary / hoursMonth : 0;
-      document.getElementById('hourly-rate-display').textContent = `${fmtBRL(hourlyRate)}/h`;
-
-      if (hourlyRate <= 0 || price <= 0) {
-        document.getElementById('result-headline').textContent = t('resultZero');
-        document.getElementById('result-sub').textContent = t('resultSubEmpty');
-        document.getElementById('res-days').textContent = '0 ' + t('daysUnit');
-        document.getElementById('res-installment').textContent = 'R$ 0,00';
-        document.getElementById('res-yield').textContent = 'R$ 0,00';
-        document.getElementById('pct-salary').textContent = '0%';
-        document.getElementById('pct-bar').style.width = '0%';
-        return;
-      }
-
-      const totalHours = price / hourlyRate;
-      const h = Math.floor(totalHours);
-      const m = Math.round((totalHours - h) * 60);
-      const days = totalHours / 8;
-      const pctSalary = (price / salary) * 100;
-      const installmentVal = price / inst;
-      const yield12m = price * Math.pow(1 + rate, 12);
-
-      const dStr = days.toFixed(1).replace('.', ',');
-      document.getElementById('result-headline').textContent = `${h}h ${m}min ${t('workSuffix')}`;
-      document.getElementById('result-sub').textContent = inst > 1
-        ? t('equivInst')(dStr, inst, fmtBRL(installmentVal))
-        : t('equivCash')(dStr);
-      document.getElementById('res-days').textContent = `${dStr} ${t('daysUnit')}`;
-      document.getElementById('res-installment').textContent = `${inst}x ${fmtBRL(installmentVal)}`;
-      document.getElementById('res-yield').textContent = fmtBRL(yield12m);
-      document.getElementById('pct-salary').textContent = `${pctSalary.toFixed(1).replace('.', ',')}%`;
-      document.getElementById('pct-bar').style.width = `${Math.min(100, pctSalary)}%`;
-    }
-
-    function clearInputs() {
-      document.getElementById('item-name').value = '';
-      document.getElementById('item-price').value = '';
-      document.getElementById('installments').value = '1';
-      calculate();
-    }
-
-    function copySummary() {
-      const name = document.getElementById('item-name').value.trim() || 'Esta compra';
-      const price = parseFloat(document.getElementById('item-price').value) || 0;
-      if (price <= 0) { showToast('Informe o valor da compra primeiro.'); return; }
-      const headline = document.getElementById('result-headline').textContent;
-      const days = document.getElementById('res-days').textContent;
-      const pct = document.getElementById('pct-salary').textContent;
-      const y12 = document.getElementById('res-yield').textContent;
-      const text = `🤔 *Vale a Pena?*
-
-🛍️ Item: ${name} (${fmtBRL(price)})
-⏳ Custo real: *${headline}* (${days})
-📊 Compromete: ${pct} do salário do mês
-💰 Se guardasse por 12 meses: ${y12}
-
-Simule também: ${window.location.href}`;
-      navigator.clipboard?.writeText(text).then(() => showToast('Resumo copiado para o WhatsApp!')).catch(() => showToast('Erro ao copiar resumo.'));
-    }
-
-    function getHistory() {
-      try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch { return []; }
-    }
-
-    function renderHistory() {
-      const list = document.getElementById('history-list');
-      const items = getHistory();
-      if (items.length === 0) {
-        list.innerHTML = `<p class="italic">${t('historyEmpty')}</p>`;
-        return;
-      }
-      list.innerHTML = items.map(it => `
-        <div class="flex items-center justify-between gap-2 bg-app-bg border border-app-border rounded-xl px-3.5 py-2.5">
-          <div class="min-w-0">
-            <p class="font-bold text-slate-200 truncate">${it.name}</p>
-            <p class="text-[11px] text-slate-400">${fmtBRL(it.price)} • ${it.hoursText}</p>
-          </div>
-          <span class="text-[11px] font-bold text-amber-300 shrink-0">${it.pct}</span>
-        </div>
-      `).join('');
-    }
-
-    function saveToHistory() {
-      const price = parseFloat(document.getElementById('item-price').value) || 0;
-      if (price <= 0) { showToast('Informe o valor da compra antes de salvar.'); return; }
-      const name = document.getElementById('item-name').value.trim() || 'Compra sem nome';
-      const items = getHistory();
-      items.unshift({
-        name,
-        price,
-        hoursText: document.getElementById('result-headline').textContent,
-        pct: document.getElementById('pct-salary').textContent
-      });
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 10)));
-      renderHistory();
-      showToast('Simulação salva no histórico local!');
-    }
-
-    function clearHistory() {
-      localStorage.removeItem(HISTORY_KEY);
-      renderHistory();
-      showToast('Histórico limpo.');
-    }
-
-    const legalDocs = {
-      lgpd: {
-        title: 'Conformidade com a LGPD (Lei nº 13.709/2018)',
-        body: `<p>Esta aplicação foi desenvolvida por <strong>$João Marcos — Coordenador de Infra em TIC</strong> sob o princípio <em>Privacy-by-Design</em>. Nenhum dado salarial ou financeiro é enviado para servidores externos.</p><p>Todos os valores ficam gravados exclusivamente no <code>localStorage</code> do seu navegador. Canal de contato: <strong>$tecnologias@sisttech.com.br | WhatsApp (14) 99860-2147</strong>.</p>`
-      },
-      termos: {
-        title: 'Termos de Uso',
-        body: `<p>O simulador <strong>Vale a Pena?</strong> é uma ferramenta educativa gratuita para planejamento pessoal. Ele não constitui recomendação financeira, investimento ou consultoria contábil.</p><p>Propriedade intelectual de <strong>$João Marcos — Coordenador de Infra em TIC</strong>.</p>`
-      },
-      privacidade: {
-        title: 'Política de Privacidade',
-        body: `<p>Não solicitamos cadastro, login, senha, CPF ou e-mail. Toda a execução ocorre localmente no seu navegador (Client-Side), garantindo privacidade total.</p>`
-      },
-      cookies: {
-        title: 'Política de Cookies e Armazenamento Local',
-        body: `<p>Não utilizamos cookies de rastreamento ou publicidade. Utilizamos apenas o <code>localStorage</code> do navegador para lembrar sua carga horária, salário de referência e histórico de simulações.</p>`
-      }
-    };
-
-    function closeLegal() {
-      const m = document.getElementById('legal-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    document.querySelectorAll('.legal-trigger').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const doc = legalDocs[btn.dataset.legal];
-        if (!doc) return;
-        document.getElementById('legal-modal-title').textContent = doc.title;
-        document.getElementById('legal-modal-body').innerHTML = doc.body;
-        const m = document.getElementById('legal-modal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      });
-    });
-
-    ['salary', 'hours-month', 'item-price', 'installments', 'yield-rate'].forEach(id => {
-      document.getElementById(id).addEventListener('input', calculate);
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved) {
-          if (saved.salary) document.getElementById('salary').value = saved.salary;
-          if (saved.hoursMonth) document.getElementById('hours-month').value = saved.hoursMonth;
-          if (saved.rate !== undefined) document.getElementById('yield-rate').value = saved.rate.toFixed(2);
-        }
-      } catch {}
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t(key)) el.textContent = t(key);
-      });
-
-      calculate();
-      renderHistory();
-    });
-
-    // Segurança Anti-Cópia (padrão Cofrinho)
-    (function() {
-      let lastProtectWarn = 0;
-      const notifyProtected = () => {
-        const now = Date.now();
-        if (now - lastProtectWarn < 2500) return;
-        lastProtectWarn = now;
-        let badge = document.getElementById('protect-toast');
-        if (!badge) {
-          badge = document.createElement('div');
-          badge.id = 'protect-toast';
-          badge.style.cssText = 'position:fixed;top:76px;right:16px;z-index:60;background:rgba(15,23,42,0.95);border:1px solid rgba(245,158,11,0.5);color:#FDE68A;padding:8px 14px;border-radius:12px;font-size:12px;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,0.5);transition:opacity 0.25s;';
-          document.body.appendChild(badge);
-        }
-        badge.textContent = t('protectMsg');
-        badge.style.opacity = '1';
-        clearTimeout(badge._t);
-        badge._t = setTimeout(() => { badge.style.opacity = '0'; }, 2000);
-      };
-
-      document.addEventListener('contextmenu', (e) => {
-        if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
-          e.preventDefault();
-          notifyProtected();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        const k = e.key.toLowerCase();
-        const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
-        if (
-          e.key === 'F12' ||
-          (!inInput && (e.ctrlKey || e.metaKey) && ['u', 's', 'p', 'c'].includes(k)) ||
-          ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k))
-        ) {
-          e.preventDefault();
-          notifyProtected();
-        }
-      });
-    })();
-
-    ['manual-modal', 'install-modal', 'legal-modal'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('click', (e) => {
-          if (e.target === el) {
-            el.classList.add('hidden');
-            el.classList.remove('flex');
-          }
-        });
-      }
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        ['manual-modal', 'install-modal', 'legal-modal'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el && !el.classList.contains('hidden')) {
-            el.classList.add('hidden');
-            el.classList.remove('flex');
-          }
-        });
-      }
-    });
-
-    // =========================================================================
-    // SISTEMA DE TRADUÇÃO COMPLETO (PT / EN / ES) — 100% OFFLINE
-    // =========================================================================
-    const LANG_KEY = 'vale_a_pena_lang_v1';
     const I18N = {
       pt: {
         htmlLang: 'pt-BR',
-        navRoleJM: 'Coordenador de Infra em TIC',
-        navSubLTG: 'Mini Aplicativos • Finanças',
+        navSub: IS_LTG ? 'Mini Aplicativos • Finanças' : 'Coordenador de Infra em TIC',
         navManual: 'Manual',
         navApps: 'Central de Apps',
         navAppsShort: 'Apps',
         navInstall: 'Instalar App',
-        badgeJM: 'Educação Financeira • 100% Offline',
-        badgeLTG: 'Legião Técnica Group • 100% Offline',
-        heroSubtitle: 'Descubra quantas <strong class="text-slate-200">horas e dias de vida trabalhados</strong> uma compra realmente custa — e quanto esse valor renderia se ficasse guardado.',
+        badge: IS_LTG ? 'Legião Técnica Group • Processamento Local' : 'Educação Financeira • Processamento Local',
+        heroSubtitle: 'Descubra quantas <strong class="text-white">horas e dias de vida trabalhados</strong> uma compra realmente custa — e quanto esse valor renderia se ficasse guardado.',
         step1Eyebrow: 'Passo 1 • Base de Cálculo',
         step1Title: 'Quanto vale a sua hora?',
         hourlyRateLabel: 'Valor da sua hora',
@@ -732,46 +464,44 @@ Simule também: ${window.location.href}`;
         impactEyebrow: 'Impacto Real na Sua Vida',
         resultZero: '0 horas e 0 min',
         resultSubEmpty: 'Informe seu salário e o valor da compra acima para ver o impacto.',
-        salaryPctLabel: 'Comprometimento do salário mensal',
+        salaryPctLabel: 'Comprometimento do salário (valor total)',
         resDaysLabel: 'Dias de Trabalho (8h)',
         resInstLabel: 'Parcela Mensal',
         resYieldLabel: 'Se guardasse por 12 meses',
+        methodSummaryTitle: 'ℹ️ Como os cálculos são feitos (Metodologia)',
+        methodList: '<li><strong>Valor da hora:</strong> renda líquida mensal ÷ horas trabalhadas no mês.</li><li><strong>Horas de trabalho:</strong> valor total da compra ÷ valor da sua hora.</li><li><strong>Dias úteis equivalentes:</strong> horas necessárias ÷ 8 horas por dia.</li><li><strong>Comprometimento salarial:</strong> considera o <em>valor total da compra</em> em relação ao salário mensal (a parcela mensal é exibida separadamente).</li><li><strong>Custo de oportunidade (12 meses):</strong> simulação por juros compostos (<code>Valor × (1 + taxa)¹²</code>), sem considerar impostos, taxas, inflação ou garantia de retorno.</li>',
         btnCopySummary: '📤 Copiar Resumo para WhatsApp',
         btnClear: 'Limpar',
         historyTitle: 'Histórico de Simulações',
         btnClearHistory: 'Limpar histórico',
+        confirmClearHistory: 'Deseja realmente apagar todo o histórico de simulações? Esta ação não pode ser desfeita.',
         historyEmpty: 'Nenhuma simulação salva ainda.',
-        footerRoleJM: 'Coordenador de Infra em TIC',
-        footerEyebrowJM: 'Idealização & Desenvolvimento',
-        footerPrivacyJM: '🔒 Seus dados ficam armazenados localmente no navegador do seu dispositivo, sem exigir cadastro, login ou senha.',
-        footerEyebrowLTG: 'Tecnologia & Presença Digital',
-        footerDescLTG: 'Sites profissionais de alta conversão, Cartões Digitais & NFC, Google Meu Negócio e Ferramentas Web sob medida.',
-        footerPrivacyLTG: '🔒 Seus dados ficam armazenados localmente no navegador, sem cadastro, login ou senha.',
+        footerEyebrow: IS_LTG ? 'Tecnologia & Presença Digital' : 'Idealização & Desenvolvimento',
+        footerDesc: 'Sites profissionais de alta conversão, Cartões Digitais & NFC, Google Meu Negócio e Ferramentas Web sob medida.',
+        storageNotice: '🔒 Seus dados ficam neste navegador e neste dispositivo. Limpar os dados do navegador pode apagar seu histórico. Utilize o backup para conservar suas simulações.',
         footerSite: '🌐 Website Oficial',
         footerCard: '💳 Cartão Digital',
-        footerWhatsLTG: '💬 WhatsApp Comercial',
-        rightsJM: 'João Marcos • Coordenador de Infra em TIC © 2026 • Todos os direitos reservados',
-        rightsLTG: 'Legião Técnica Group (LTG) © 2026 • Todos os direitos reservados',
-        legalLgpd: 'LGPD',
+        footerWhats: '💬 WhatsApp Comercial',
+        rights: IS_LTG ? 'Legião Técnica Group (LTG) © 2026 • Todos os direitos reservados' : 'João Marcos • Coordenador de Infra em TIC © 2026 • Todos os direitos reservados',
         legalTerms: 'Termos de Uso',
         legalPrivacy: 'Política de Privacidade',
         legalCookies: 'Política de Cookies',
         manualTitle: 'Manual do Aplicativo — Como Funciona',
         manualObjTitle: '🎯 Objetivo',
-        manualObjText: 'Ajudar você a frear compras por impulso, transformando o preço frio em R$ no seu <strong class="text-slate-200">tempo real de trabalho</strong> (horas e dias úteis de 8h) e no <strong class="text-slate-200">custo de oportunidade</strong>.',
+        manualObjText: 'Ajudar você a frear compras por impulso, transformando o preço frio em R$ no seu <strong class="text-white">tempo real de trabalho</strong> (horas e dias úteis de 8h) e no <strong class="text-white">custo de oportunidade</strong>.',
         manualStepsTitle: '⚙️ Como Usar (3 Passos)',
-        manualStep1: 'Informe seu <strong class="text-slate-200">salário líquido mensal</strong> e escolha sua carga horária (<code class="text-amber-300">160h</code>, <code class="text-amber-300">176h</code>, <code class="text-amber-300">220h</code> ou personalizada).',
-        manualStep2: 'Digite o <strong class="text-slate-200">nome e o valor da compra</strong> (à vista ou parcelada em até 24x).',
-        manualStep3: 'Analise o painel de impacto: <strong class="text-slate-200">horas/dias trabalhados</strong>, % do seu salário do mês e quanto o dinheiro renderia se ficasse guardado por 12 meses.',
-        manualPrivTitle: '🔒 100% Offline & Privado',
-        manualPrivText: 'Nenhum dado salarial ou histórico sai do seu celular ou PC. Tudo fica salvo apenas no navegador (<code class="text-slate-300">localStorage</code>), sem cadastro ou senha.',
+        manualStep1: 'Informe seu <strong class="text-white">salário líquido mensal</strong> e escolha sua carga horária (<code class="text-amber-300">160h</code>, <code class="text-amber-300">176h</code>, <code class="text-amber-300">220h</code> ou personalizada).',
+        manualStep2: 'Digite o <strong class="text-white">nome e o valor da compra</strong> (à vista ou parcelada em até 24x).',
+        manualStep3: 'Analise o painel de impacto: <strong class="text-white">horas/dias trabalhados</strong>, % do seu salário do mês e quanto o dinheiro renderia se ficasse guardado por 12 meses.',
+        manualPrivTitle: '🔒 Processamento Local & Backup',
+        manualPrivText: 'Seus dados ficam apenas neste navegador (<code class="text-amber-200">localStorage</code>), sem cadastro ou servidor. Limpar os dados do navegador apaga seu histórico — use o botão <strong>Salvar Backup</strong> para guardar uma cópia.',
         manualShareTitle: '📤 Compartilhe no WhatsApp',
-        manualShareText: 'Use o botão <strong class="text-slate-200">Copiar Resumo</strong> para enviar o cálculo para o parceiro, família ou amigos antes de decidir pela compra.',
+        manualShareText: 'Use o botão <strong class="text-white">Copiar Resumo</strong> para enviar o cálculo para o parceiro, família ou amigos. Ao compartilhar, as informações copiadas saem do dispositivo por sua iniciativa.',
         manualBtnOk: 'Entendi, vamos simular!',
         installTitle: 'Instalar App no Celular',
         installSub: 'Crie um atalho na tela inicial para abrir em tela cheia.',
-        installAndroid: 'Toque nos <strong class="text-slate-200">3 pontinhos (⋮)</strong> → <strong class="text-slate-200">Instalar aplicativo</strong> ou <strong class="text-slate-200">Adicionar à tela inicial</strong>.',
-        installIos: 'Toque em <strong class="text-slate-200">Compartilhar</strong> → <strong class="text-slate-200">Adicionar à Tela de Início</strong>.',
+        installAndroid: 'Toque nos <strong class="text-white">3 pontinhos (⋮)</strong> → <strong class="text-white">Instalar aplicativo</strong> ou <strong class="text-white">Adicionar à tela inicial</strong>.',
+        installIos: 'Toque em <strong class="text-white">Compartilhar</strong> → <strong class="text-white">Adicionar à Tela de Início</strong>.',
         installBtnOk: 'Entendi!',
         legalBtnOk: 'Ciente e Fechar',
         protectMsg: '🔒 Conteúdo protegido • Propriedade Intelectual',
@@ -779,10 +509,12 @@ Simule também: ${window.location.href}`;
         daysUnit: 'dias',
         equivCash: (d) => `Equivale a ${d} dias úteis inteiros de 8h`,
         equivInst: (d, i, v) => `Equivale a ${d} dias úteis de 8h • Em ${i}x de ${v}`,
-        toastPriceFirst: 'Informe o valor da compra primeiro.',
+        errNegative: 'Valores negativos não são permitidos. Corrija o campo informado.',
+        errZeroHours: 'Informe uma carga horária mensal válida (entre 1h e 744h).',
+        toastPriceFirst: 'Informe o salário e o valor da compra primeiro.',
         toastCopied: 'Resumo copiado para o WhatsApp!',
-        toastCopyErr: 'Erro ao copiar resumo.',
-        toastSaveFirst: 'Informe o valor da compra antes de salvar.',
+        toastCopyErr: 'Não foi possível copiar automaticamente.',
+        toastSaveFirst: 'Informe o salário e o valor da compra antes de salvar.',
         toastSaved: 'Simulação salva no histórico local!',
         toastHistCleared: 'Histórico limpo.',
         unnamedItem: 'Compra sem nome',
@@ -791,19 +523,46 @@ Simule também: ${window.location.href}`;
         backupImport: 'Restaurar',
         backupSaved: '✅ Backup baixado! Guarde o arquivo no WhatsApp ou Google Drive.',
         backupRestored: '✅ Backup restaurado com sucesso!',
-        backupInvalid: '❌ Arquivo inválido. Selecione um backup oficial (.json).'
+        backupInvalid: '❌ Arquivo inválido. Selecione um backup oficial do Vale a Pena? (.json).',
+        shareClosing: 'Reflita antes de comprar: realmente Vale a Pena?',
+        shareHeader: (name, price, headline, days, pct, y12, instText, url) =>
+          `🤔 *Vale a Pena?*
+
+🛍️ Item: ${name} (${price})
+⏳ Custo real: *${headline}* (${days})
+💳 Pagamento: ${instText}
+📊 Compromete: ${pct} do salário do mês
+💰 Se guardasse por 12 meses (estimado): ${y12}
+
+_${url}_`,
+        legal: {
+          lgpd: {
+            title: 'Conformidade com a LGPD (Lei nº 13.709/2018)',
+            body: `<p>Esta aplicação foi desenvolvida por <strong>${OWNER_NAME}</strong> sob o princípio <em>Privacy-by-Design</em>. Nenhum dado salarial ou financeiro é enviado para servidores externos.</p><p><strong>Dados armazenados localmente:</strong> apenas seu salário de referência, carga horária, taxa mensal estimada, idioma escolhido e histórico de simulações ficam gravados no <code>localStorage</code> deste navegador até que você os limpe ou exclua os dados de sites.</p><p><strong>Compartilhamento externo:</strong> ao clicar em <em>Copiar Resumo para WhatsApp</em>, as informações copiadas passam a ser compartilhadas fora do app exclusivamente por sua iniciativa.</p><p>Canal de contato: <strong>${OWNER_CONTACT}</strong>.</p>`
+          },
+          termos: {
+            title: 'Termos de Uso',
+            body: `<p>O simulador <strong>Vale a Pena?</strong> é uma ferramenta educativa gratuita para reflexão financeira pessoal. Ele não constitui recomendação de investimento, consultoria financeira ou contábil.</p><p>Os cálculos de rendimento são estimativas por juros compostos e não consideram impostos, taxas ou inflação.</p><p>Propriedade intelectual de <strong>${OWNER_NAME}</strong>.</p>`
+          },
+          privacidade: {
+            title: 'Política de Privacidade',
+            body: `<p>Não solicitamos cadastro, login, senha, CPF ou e-mail. Toda a execução ocorre localmente no seu navegador (Client-Side).</p><p>Os dados permanecem no seu dispositivo e podem ser exportados (<em>Salvar Backup</em>) ou excluídos a qualquer momento (<em>Limpar histórico</em> ou limpeza do navegador). Ao copiar o resumo para o WhatsApp, o compartilhamento ocorre fora da aplicação por decisão do usuário.</p>`
+          },
+          cookies: {
+            title: 'Política de Cookies e Armazenamento Local',
+            body: `<p>Não utilizamos cookies de rastreamento ou publicidade.</p><p>Utilizamos exclusivamente o <code>localStorage</code> do navegador para manter sua carga horária, salário de referência, preferência de idioma (PT/EN/ES) e histórico de simulações neste dispositivo.</p>`
+          }
+        }
       },
       en: {
         htmlLang: 'en',
-        navRoleJM: 'ICT Infrastructure Coordinator',
-        navSubLTG: 'Mini Apps • Finance',
+        navSub: IS_LTG ? 'Mini Apps • Finance' : 'ICT Infrastructure Coordinator',
         navManual: 'Guide',
         navApps: 'Apps Hub',
         navAppsShort: 'Apps',
         navInstall: 'Install App',
-        badgeJM: 'Financial Education • 100% Offline',
-        badgeLTG: 'Legião Técnica Group • 100% Offline',
-        heroSubtitle: 'Discover how many <strong class="text-slate-200">hours and days of your working life</strong> a purchase really costs — and how much it would yield if invested.',
+        badge: IS_LTG ? 'Legião Técnica Group • Local Processing' : 'Financial Education • Local Processing',
+        heroSubtitle: 'Discover how many <strong class="text-white">hours and days of your working life</strong> a purchase really costs — and how much it would yield if invested.',
         step1Eyebrow: 'Step 1 • Base Calculation',
         step1Title: 'How much is your hour worth?',
         hourlyRateLabel: 'Your hourly rate',
@@ -826,46 +585,44 @@ Simule também: ${window.location.href}`;
         impactEyebrow: 'Real Impact on Your Life',
         resultZero: '0 hours and 0 min',
         resultSubEmpty: 'Enter your salary and the purchase price above to see the impact.',
-        salaryPctLabel: 'Share of monthly salary',
+        salaryPctLabel: 'Share of monthly salary (total price)',
         resDaysLabel: 'Working Days (8h)',
         resInstLabel: 'Monthly Installment',
         resYieldLabel: 'If saved for 12 months',
+        methodSummaryTitle: 'ℹ️ How calculations work (Methodology)',
+        methodList: '<li><strong>Hourly rate:</strong> monthly net income ÷ hours worked per month.</li><li><strong>Working hours:</strong> total purchase price ÷ hourly rate.</li><li><strong>Equivalent working days:</strong> required hours ÷ 8 hours/day.</li><li><strong>Salary share:</strong> compares the <em>total purchase price</em> against your monthly income (monthly installment is shown separately).</li><li><strong>Opportunity cost (12 months):</strong> compound interest estimate (<code>Price × (1 + rate)¹²</code>), excluding taxes, fees, inflation, or guaranteed returns.</li>',
         btnCopySummary: '📤 Copy Summary for WhatsApp',
         btnClear: 'Clear',
         historyTitle: 'Simulation History',
         btnClearHistory: 'Clear history',
+        confirmClearHistory: 'Do you really want to clear all simulation history? This action cannot be undone.',
         historyEmpty: 'No simulations saved yet.',
-        footerRoleJM: 'ICT Infrastructure Coordinator',
-        footerEyebrowJM: 'Concept & Development',
-        footerPrivacyJM: '🔒 Your data is stored locally in your device browser, with no registration, login, or password required.',
-        footerEyebrowLTG: 'Technology & Digital Presence',
-        footerDescLTG: 'High-converting professional websites, Digital & NFC Business Cards, Google Business Profile, and custom web tools.',
-        footerPrivacyLTG: '🔒 Your data is stored locally in your browser, with no registration, login, or password required.',
+        footerEyebrow: IS_LTG ? 'Technology & Digital Presence' : 'Concept & Development',
+        footerDesc: 'High-converting professional websites, Digital & NFC Business Cards, Google Business Profile, and custom web tools.',
+        storageNotice: '🔒 Your data stays in this browser and device. Clearing browser data may erase your history. Use backup to keep your simulations.',
         footerSite: '🌐 Official Website',
         footerCard: '💳 Digital Card',
-        footerWhatsLTG: '💬 Business WhatsApp',
-        rightsJM: 'João Marcos • ICT Infrastructure Coordinator © 2026 • All rights reserved',
-        rightsLTG: 'Legião Técnica Group (LTG) © 2026 • All rights reserved',
-        legalLgpd: 'LGPD',
+        footerWhats: '💬 Business WhatsApp',
+        rights: IS_LTG ? 'Legião Técnica Group (LTG) © 2026 • All rights reserved' : 'João Marcos • ICT Infrastructure Coordinator © 2026 • All rights reserved',
         legalTerms: 'Terms of Use',
         legalPrivacy: 'Privacy Policy',
         legalCookies: 'Cookie Policy',
         manualTitle: 'App Guide — How It Works',
         manualObjTitle: '🎯 Purpose',
-        manualObjText: 'Help you curb impulse buying by converting the price tag into your <strong class="text-slate-200">actual working time</strong> (hours and 8h business days) and <strong class="text-slate-200">opportunity cost</strong>.',
+        manualObjText: 'Help you curb impulse buying by converting the price tag into your <strong class="text-white">actual working time</strong> (hours and 8h business days) and <strong class="text-white">opportunity cost</strong>.',
         manualStepsTitle: '⚙️ How to Use (3 Steps)',
-        manualStep1: 'Enter your <strong class="text-slate-200">monthly net salary</strong> and select your monthly hours (<code class="text-amber-300">160h</code>, <code class="text-amber-300">176h</code>, <code class="text-amber-300">220h</code> or custom).',
-        manualStep2: 'Type the <strong class="text-slate-200">item name and price</strong> (upfront or up to 24 installments).',
-        manualStep3: 'Check the impact panel: <strong class="text-slate-200">working hours/days</strong>, % of your monthly salary, and what it would grow to if saved for 12 months.',
-        manualPrivTitle: '🔒 100% Offline & Private',
-        manualPrivText: 'No salary or history data ever leaves your device. Everything stays in your browser (<code class="text-slate-300">localStorage</code>), with no login or password.',
+        manualStep1: 'Enter your <strong class="text-white">monthly net salary</strong> and select your monthly hours (<code class="text-amber-300">160h</code>, <code class="text-amber-300">176h</code>, <code class="text-amber-300">220h</code> or custom).',
+        manualStep2: 'Type the <strong class="text-white">item name and price</strong> (upfront or up to 24 installments).',
+        manualStep3: 'Check the impact panel: <strong class="text-white">working hours/days</strong>, % of your monthly salary, and what it would grow to if saved for 12 months.',
+        manualPrivTitle: '🔒 Local Processing & Backup',
+        manualPrivText: 'Your data stays only in this browser (<code class="text-amber-200">localStorage</code>), with no login or server. Clearing browser data erases history — use <strong>Save Backup</strong> to keep a copy.',
         manualShareTitle: '📤 Share on WhatsApp',
-        manualShareText: 'Use the <strong class="text-slate-200">Copy Summary</strong> button to send the calculation to your partner, family, or friends before deciding.',
+        manualShareText: 'Use the <strong class="text-white">Copy Summary</strong> button to send the calculation to your partner, family, or friends. Shared data leaves the device by your own action.',
         manualBtnOk: "Got it, let's simulate!",
         installTitle: 'Install App on Your Phone',
         installSub: 'Add a home screen shortcut to open in full screen.',
-        installAndroid: 'Tap the <strong class="text-slate-200">3 dots (⋮)</strong> → <strong class="text-slate-200">Install app</strong> or <strong class="text-slate-200">Add to Home screen</strong>.',
-        installIos: 'Tap <strong class="text-slate-200">Share</strong> → <strong class="text-slate-200">Add to Home Screen</strong>.',
+        installAndroid: 'Tap the <strong class="text-white">3 dots (⋮)</strong> → <strong class="text-white">Install app</strong> or <strong class="text-white">Add to Home screen</strong>.',
+        installIos: 'Tap <strong class="text-white">Share</strong> → <strong class="text-white">Add to Home Screen</strong>.',
         installBtnOk: 'Got it!',
         legalBtnOk: 'Understood & Close',
         protectMsg: '🔒 Protected content • Intellectual Property',
@@ -873,10 +630,12 @@ Simule também: ${window.location.href}`;
         daysUnit: 'days',
         equivCash: (d) => `Equals ${d} full 8-hour working days`,
         equivInst: (d, i, v) => `Equals ${d} 8-hour working days • In ${i}x of ${v}`,
-        toastPriceFirst: 'Enter the purchase price first.',
+        errNegative: 'Negative values are not allowed. Please check your input.',
+        errZeroHours: 'Enter valid monthly working hours (between 1h and 744h).',
+        toastPriceFirst: 'Enter your salary and the purchase price first.',
         toastCopied: 'Summary copied for WhatsApp!',
-        toastCopyErr: 'Error copying summary.',
-        toastSaveFirst: 'Enter the purchase price before saving.',
+        toastCopyErr: 'Could not copy automatically.',
+        toastSaveFirst: 'Enter your salary and the purchase price before saving.',
         toastSaved: 'Simulation saved to local history!',
         toastHistCleared: 'History cleared.',
         unnamedItem: 'Unnamed purchase',
@@ -885,19 +644,46 @@ Simule também: ${window.location.href}`;
         backupImport: 'Restore',
         backupSaved: '✅ Backup downloaded! Save the file on WhatsApp or Google Drive.',
         backupRestored: '✅ Backup restored successfully!',
-        backupInvalid: '❌ Invalid file. Please select an official backup (.json).'
+        backupInvalid: '❌ Invalid file. Please select an official Vale a Pena? backup (.json).',
+        shareClosing: 'Think before buying: is it really worth it?',
+        shareHeader: (name, price, headline, days, pct, y12, instText, url) =>
+          `🤔 *Vale a Pena?*
+
+🛍️ Item: ${name} (${price})
+⏳ Real cost: *${headline}* (${days})
+💳 Payment: ${instText}
+📊 Share: ${pct} of monthly salary
+💰 If saved for 12 months (est.): ${y12}
+
+_${url}_`,
+        legal: {
+          lgpd: {
+            title: 'Privacy & Data Protection (LGPD)',
+            body: `<p>This app was developed by <strong>${OWNER_NAME}</strong> under <em>Privacy-by-Design</em> principles. No salary or financial data is sent to external servers.</p><p><strong>Stored locally:</strong> only your reference salary, monthly hours, estimated yield rate, language preference, and simulation history stay in this browser's <code>localStorage</code>.</p><p><strong>External sharing:</strong> when you copy a summary for WhatsApp, the selected text leaves the app exclusively by your own action.</p><p>Contact: <strong>${OWNER_CONTACT}</strong>.</p>`
+          },
+          termos: {
+            title: 'Terms of Use',
+            body: `<p><strong>Vale a Pena?</strong> is a free educational tool for personal reflection. It is not financial, investment, or accounting advice.</p><p>Yield simulations use compound interest estimates and exclude taxes, fees, or inflation.</p><p>Intellectual property of <strong>${OWNER_NAME}</strong>.</p>`
+          },
+          privacidade: {
+            title: 'Privacy Policy',
+            body: `<p>We do not require registration, login, password, ID, or email. Everything runs client-side in your browser.</p><p>You can export (<em>Save Backup</em>) or delete your local data at any time.</p>`
+          },
+          cookies: {
+            title: 'Cookie & Local Storage Policy',
+            body: `<p>We do not use tracking or advertising cookies.</p><p>We only use browser <code>localStorage</code> to save your settings, language preference (PT/EN/ES), and simulation history on this device.</p>`
+          }
+        }
       },
       es: {
         htmlLang: 'es',
-        navRoleJM: 'Coordinador de Infra en TIC',
-        navSubLTG: 'Mini Aplicaciones • Finanzas',
+        navSub: IS_LTG ? 'Mini Aplicaciones • Finanzas' : 'Coordinador de Infra en TIC',
         navManual: 'Manual',
         navApps: 'Central de Apps',
         navAppsShort: 'Apps',
         navInstall: 'Instalar App',
-        badgeJM: 'Educación Financiera • 100% Offline',
-        badgeLTG: 'Legião Técnica Group • 100% Offline',
-        heroSubtitle: 'Descubre cuántas <strong class="text-slate-200">horas y días de vida trabajados</strong> cuesta realmente una compra — y cuánto rendiría ese dinero si lo ahorraras.',
+        badge: IS_LTG ? 'Legião Técnica Group • Procesamiento Local' : 'Educación Financiera • Procesamiento Local',
+        heroSubtitle: 'Descubre cuántas <strong class="text-white">horas y días de vida trabajados</strong> cuesta realmente una compra — y cuánto rendiría ese dinero si lo ahorraras.',
         step1Eyebrow: 'Paso 1 • Base de Cálculo',
         step1Title: '¿Cuánto vale tu hora?',
         hourlyRateLabel: 'Valor de tu hora',
@@ -920,46 +706,44 @@ Simule também: ${window.location.href}`;
         impactEyebrow: 'Impacto Real en Tu Vida',
         resultZero: '0 horas y 0 min',
         resultSubEmpty: 'Ingresa tu salario y el valor de la compra arriba para ver el impacto.',
-        salaryPctLabel: 'Porcentaje del salario mensual',
+        salaryPctLabel: 'Porcentaje del salario (valor total)',
         resDaysLabel: 'Días de Trabajo (8h)',
         resInstLabel: 'Cuota Mensual',
         resYieldLabel: 'Si lo ahorraras por 12 meses',
+        methodSummaryTitle: 'ℹ️ Cómo se hacen los cálculos (Metodología)',
+        methodList: '<li><strong>Valor de la hora:</strong> ingreso neto mensual ÷ horas trabajadas al mes.</li><li><strong>Horas de trabajo:</strong> valor total de la compra ÷ valor de tu hora.</li><li><strong>Días hábiles equivalentes:</strong> horas necesarias ÷ 8 horas al día.</li><li><strong>Porcentaje salarial:</strong> considera el <em>valor total de la compra</em> respecto al salario mensual (la cuota se muestra aparte).</li><li><strong>Costo de oportunidad (12 meses):</strong> interés compuesto estimado (<code>Valor × (1 + tasa)¹²</code>), sin impuestos, comisiones, inflación ni garantía de retorno.</li>',
         btnCopySummary: '📤 Copiar Resumen para WhatsApp',
         btnClear: 'Limpiar',
         historyTitle: 'Historial de Simulaciones',
         btnClearHistory: 'Limpiar historial',
+        confirmClearHistory: '¿Realmente deseas borrar todo el historial de simulaciones? Esta acción no se puede deshacer.',
         historyEmpty: 'Ninguna simulación guardada aún.',
-        footerRoleJM: 'Coordinador de Infra en TIC',
-        footerEyebrowJM: 'Idealización y Desarrollo',
-        footerPrivacyJM: '🔒 Tus datos se almacenan localmente en el navegador de tu dispositivo, sin exigir registro, usuario ni contraseña.',
-        footerEyebrowLTG: 'Tecnología y Presencia Digital',
-        footerDescLTG: 'Sitios web profesionales de alta conversión, Tarjetas Digitales y NFC, Perfil de Empresa en Google y herramientas web a medida.',
-        footerPrivacyLTG: '🔒 Tus datos se almacenan localmente en el navegador, sin registro, usuario ni contraseña.',
+        footerEyebrow: IS_LTG ? 'Tecnología y Presencia Digital' : 'Idealización y Desarrollo',
+        footerDesc: 'Sitios web profesionales de alta conversión, Tarjetas Digitales y NFC, Perfil de Empresa en Google y herramientas web a medida.',
+        storageNotice: '🔒 Tus datos permanecen en este navegador y dispositivo. Borrar los datos del navegador puede eliminar tu historial. Usa el backup para conservar tus simulaciones.',
         footerSite: '🌐 Sitio Web Oficial',
         footerCard: '💳 Tarjeta Digital',
-        footerWhatsLTG: '💬 WhatsApp Comercial',
-        rightsJM: 'João Marcos • Coordinador de Infra en TIC © 2026 • Todos los derechos reservados',
-        rightsLTG: 'Legião Técnica Group (LTG) © 2026 • Todos los derechos reservados',
-        legalLgpd: 'LGPD',
+        footerWhats: '💬 WhatsApp Comercial',
+        rights: IS_LTG ? 'Legião Técnica Group (LTG) © 2026 • Todos los derechos reservados' : 'João Marcos • Coordinador de Infra en TIC © 2026 • Todos los derechos reservados',
         legalTerms: 'Términos de Uso',
         legalPrivacy: 'Política de Privacidad',
         legalCookies: 'Política de Cookies',
         manualTitle: 'Manual de la Aplicación — Cómo Funciona',
         manualObjTitle: '🎯 Objetivo',
-        manualObjText: 'Ayudarte a frenar compras por impulso, convirtiendo el precio frío en R$ en tu <strong class="text-slate-200">tiempo real de trabajo</strong> (horas y días hábiles de 8h) y en el <strong class="text-slate-200">costo de oportunidad</strong>.',
+        manualObjText: 'Ayudarte a frenar compras por impulso, convirtiendo el precio frío em R$ en tu <strong class="text-white">tiempo real de trabajo</strong> (horas y días hábiles de 8h) y en el <strong class="text-white">costo de oportunidad</strong>.',
         manualStepsTitle: '⚙️ Cómo Usar (3 Pasos)',
-        manualStep1: 'Ingresa tu <strong class="text-slate-200">salario neto mensual</strong> y elige tu carga horaria (<code class="text-amber-300">160h</code>, <code class="text-amber-300">176h</code>, <code class="text-amber-300">220h</code> o personalizada).',
-        manualStep2: 'Escribe el <strong class="text-slate-200">nombre y el valor de la compra</strong> (al contado o en hasta 24 cuotas).',
-        manualStep3: 'Analiza el panel de impacto: <strong class="text-slate-200">horas/días trabajados</strong>, % de tu salario mensual y cuánto rendiría si lo guardaras por 12 meses.',
-        manualPrivTitle: '🔒 100% Offline y Privado',
-        manualPrivText: 'Ningún dato salarial ni historial sale de tu celular o PC. Todo queda guardado solo en el navegador (<code class="text-slate-300">localStorage</code>), sin registro ni contraseña.',
+        manualStep1: 'Ingresa tu <strong class="text-white">salario neto mensual</strong> y elige tu carga horaria (<code class="text-amber-300">160h</code>, <code class="text-amber-300">176h</code>, <code class="text-amber-300">220h</code> o personalizada).',
+        manualStep2: 'Escribe el <strong class="text-white">nombre y el valor de la compra</strong> (al contado o en hasta 24 cuotas).',
+        manualStep3: 'Analiza el panel de impacto: <strong class="text-white">horas/días trabajados</strong>, % de tu salario mensual y cuánto rendiría si lo guardaras por 12 meses.',
+        manualPrivTitle: '🔒 Procesamiento Local y Backup',
+        manualPrivText: 'Tus datos permanecen solo en este navegador (<code class="text-amber-200">localStorage</code>), sin registro ni servidor. Usa <strong>Guardar Copia</strong> para conservar tu historial.',
         manualShareTitle: '📤 Comparte en WhatsApp',
-        manualShareText: 'Usa el botón <strong class="text-slate-200">Copiar Resumen</strong> para enviar el cálculo a tu pareja, familia o amigos antes de decidir.',
+        manualShareText: 'Usa el botón <strong class="text-white">Copiar Resumen</strong> para enviar el cálculo a tu pareja, familia o amigos. Al compartir, los datos salen del dispositivo por tu iniciativa.',
         manualBtnOk: '¡Entendido, vamos a simular!',
         installTitle: 'Instalar App en el Celular',
         installSub: 'Crea un acceso directo en la pantalla de inicio para abrir en pantalla completa.',
-        installAndroid: 'Toca los <strong class="text-slate-200">3 puntos (⋮)</strong> → <strong class="text-slate-200">Instalar aplicación</strong> o <strong class="text-slate-200">Agregar a la pantalla principal</strong>.',
-        installIos: 'Toca <strong class="text-slate-200">Compartir</strong> → <strong class="text-slate-200">Agregar a inicio</strong>.',
+        installAndroid: 'Toca los <strong class="text-white">3 puntos (⋮)</strong> → <strong class="text-white">Instalar aplicación</strong> o <strong class="text-white">Agregar a la pantalla principal</strong>.',
+        installIos: 'Toca <strong class="text-white">Compartir</strong> → <strong class="text-white">Agregar a inicio</strong>.',
         installBtnOk: '¡Entendido!',
         legalBtnOk: 'Enterado y Cerrar',
         protectMsg: '🔒 Contenido protegido • Propiedad Intelectual',
@@ -967,10 +751,12 @@ Simule também: ${window.location.href}`;
         daysUnit: 'días',
         equivCash: (d) => `Equivale a ${d} días hábiles enteros de 8h`,
         equivInst: (d, i, v) => `Equivale a ${d} días hábiles de 8h • En ${i}x de ${v}`,
-        toastPriceFirst: 'Ingresa el valor de la compra primero.',
+        errNegative: 'No se permiten valores negativos. Revisa los campos ingresados.',
+        errZeroHours: 'Ingresa una carga horaria mensual válida (entre 1h y 744h).',
+        toastPriceFirst: 'Ingresa tu salario y el valor de la compra primero.',
         toastCopied: '¡Resumen copiado para WhatsApp!',
-        toastCopyErr: 'Error al copiar el resumen.',
-        toastSaveFirst: 'Ingresa el valor de la compra antes de guardar.',
+        toastCopyErr: 'No se pudo copiar automáticamente.',
+        toastSaveFirst: 'Ingresa tu salario y el valor de la compra antes de guardar.',
         toastSaved: '¡Simulación guardada en el historial local!',
         toastHistCleared: 'Historial limpio.',
         unnamedItem: 'Compra sin nombre',
@@ -979,12 +765,36 @@ Simule também: ${window.location.href}`;
         backupImport: 'Restaurar',
         backupSaved: '✅ ¡Copia descargada! Guarda el archivo en WhatsApp o Google Drive.',
         backupRestored: '✅ ¡Copia restaurada con éxito!',
-        backupInvalid: '❌ Archivo no válido. Selecciona una copia oficial (.json).',
-        backupExport: 'Salvar Backup',
-        backupImport: 'Restaurar',
-        backupSaved: '✅ Backup baixado! Guarde o arquivo no WhatsApp ou Google Drive.',
-        backupRestored: '✅ Backup restaurado com sucesso!',
-        backupInvalid: '❌ Arquivo inválido. Selecione um backup oficial (.json).'
+        backupInvalid: '❌ Archivo no válido. Selecciona una copia oficial de Vale a Pena? (.json).',
+        shareClosing: 'Piensa antes de comprar: ¿realmente Vale la Pena?',
+        shareHeader: (name, price, headline, days, pct, y12, instText, url) =>
+          `🤔 *Vale a Pena?*
+
+🛍️ Artículo: ${name} (${price})
+⏳ Costo real: *${headline}* (${days})
+💳 Pago: ${instText}
+📊 Compromete: ${pct} del salario mensual
+💰 Si ahorraras 12 meses (est.): ${y12}
+
+_${url}_`,
+        legal: {
+          lgpd: {
+            title: 'Privacidad y Protección de Datos (LGPD)',
+            body: `<p>Esta aplicación fue desarrollada por <strong>${OWNER_NAME}</strong> bajo el principio <em>Privacy-by-Design</em>. Ningún dato salarial o financiero se envía a servidores externos.</p><p><strong>Datos locales:</strong> tu salario de referencia, horas mensuales, tasa estimada, idioma e historial permanecen en el <code>localStorage</code> de este navegador.</p><p><strong>Compartir:</strong> al copiar un resumen para WhatsApp, los datos salen de la app exclusivamente por tu iniciativa.</p><p>Contacto: <strong>${OWNER_CONTACT}</strong>.</p>`
+          },
+          termos: {
+            title: 'Términos de Uso',
+            body: `<p><strong>Vale a Pena?</strong> es una herramienta educativa gratuita para reflexión financiera personal. No constituye asesoría financiera, de inversión ni contable.</p><p>Propiedad intelectual de <strong>${OWNER_NAME}</strong>.</p>`
+          },
+          privacidade: {
+            title: 'Política de Privacidad',
+            body: `<p>No solicitamos registro, usuario, contraseña ni correo electrónico. Todo se ejecuta localmente en tu navegador.</p><p>Puedes exportar o borrar tus datos en cualquier momento.</p>`
+          },
+          cookies: {
+            title: 'Política de Cookies y Almacenamiento Local',
+            body: `<p>No utilizamos cookies de rastreo ni publicidad.</p><p>Solo usamos <code>localStorage</code> para recordar tu configuración, idioma (PT/EN/ES) e historial de simulaciones en este dispositivo.</p>`
+          }
+        }
       }
     };
 
@@ -994,177 +804,245 @@ Simule também: ${window.location.href}`;
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.pt[key] || key;
     }
 
+    function fmtBRL(v) {
+      const loc = currentLang === 'en' ? 'en-US' : currentLang === 'es' ? 'es-ES' : 'pt-BR';
+      return new Intl.NumberFormat(loc, { style: 'currency', currency: 'BRL' }).format(v || 0);
+    }
+
+    function fmtNum(v, decimals = 1) {
+      const loc = currentLang === 'en' ? 'en-US' : currentLang === 'es' ? 'es-ES' : 'pt-BR';
+      return new Intl.NumberFormat(loc, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(v || 0);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 3000);
+    }
+
+    function setValidation(msg) {
+      const el = document.getElementById('validation-msg');
+      if (!msg) {
+        el.textContent = '';
+        el.classList.add('hidden');
+      } else {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+    }
+
+    function openManual() {
+      const m = document.getElementById('manual-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeManual() {
+      const m = document.getElementById('manual-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function openInstallModal() {
+      const m = document.getElementById('install-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeInstallModal() {
+      const m = document.getElementById('install-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function closeLegal() {
+      const m = document.getElementById('legal-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function setHours(h) {
+      document.getElementById('hours-month').value = h;
+      calculate();
+    }
+
+    function calculate() {
+      const salRaw = document.getElementById('salary').value;
+      const hrsRaw = document.getElementById('hours-month').value;
+      const priceRaw = document.getElementById('item-price').value;
+      const rateRaw = document.getElementById('yield-rate').value;
+
+      const salary = parseFloat(salRaw);
+      const hoursMonth = parseFloat(hrsRaw);
+      const price = parseFloat(priceRaw);
+      const inst = parseInt(document.getElementById('installments').value, 10) || 1;
+      const ratePct = rateRaw === '' ? 0 : parseFloat(rateRaw);
+
+      if ((salRaw !== '' && salary < 0) || (hrsRaw !== '' && hoursMonth < 0) || (priceRaw !== '' && price < 0) || (rateRaw !== '' && ratePct < 0)) {
+        setValidation(t('errNegative'));
+        return;
+      }
+      if (hrsRaw !== '' && (isNaN(hoursMonth) || hoursMonth < 1 || hoursMonth > 744)) {
+        setValidation(t('errZeroHours'));
+        return;
+      }
+      setValidation('');
+
+      const safeSal = (!isNaN(salary) && salary > 0) ? salary : 0;
+      const safeHrs = (!isNaN(hoursMonth) && hoursMonth > 0) ? hoursMonth : 176;
+      const safePrice = (!isNaN(price) && price > 0) ? price : 0;
+      const safeRate = (!isNaN(ratePct) && ratePct >= 0) ? Math.min(ratePct, 50) / 100 : 0;
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ salary: safeSal || '', hoursMonth: safeHrs, rate: safeRate * 100 }));
+
+      const hourlyRate = safeHrs > 0 ? safeSal / safeHrs : 0;
+      document.getElementById('hourly-rate-display').textContent = `${fmtBRL(hourlyRate)}/h`;
+
+      if (hourlyRate <= 0 || safePrice <= 0) {
+        document.getElementById('result-headline').textContent = t('resultZero');
+        document.getElementById('result-sub').textContent = t('resultSubEmpty');
+        document.getElementById('res-days').textContent = '0 ' + t('daysUnit');
+        document.getElementById('res-installment').textContent = fmtBRL(0);
+        document.getElementById('res-yield').textContent = fmtBRL(0);
+        document.getElementById('pct-salary').textContent = '0%';
+        document.getElementById('pct-bar').style.width = '0%';
+        document.getElementById('pct-progressbar').setAttribute('aria-valuenow', '0');
+        return;
+      }
+
+      const totalHours = safePrice / hourlyRate;
+      const totalMins = Math.round(totalHours * 60);
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      const days = totalHours / 8;
+      const pctSalary = (safePrice / safeSal) * 100;
+      const installmentVal = safePrice / inst;
+      const yield12m = safePrice * Math.pow(1 + safeRate, 12);
+
+      const dStr = fmtNum(days, 1);
+      document.getElementById('result-headline').textContent = `${h}h ${m}min ${t('workSuffix')}`;
+      document.getElementById('result-sub').textContent = inst > 1
+        ? t('equivInst')(dStr, inst, fmtBRL(installmentVal))
+        : t('equivCash')(dStr);
+      document.getElementById('res-days').textContent = `${dStr} ${t('daysUnit')}`;
+      document.getElementById('res-installment').textContent = `${inst}x ${fmtBRL(installmentVal)}`;
+      document.getElementById('res-yield').textContent = fmtBRL(yield12m);
+      document.getElementById('pct-salary').textContent = `${fmtNum(pctSalary, 1)}%`;
+      document.getElementById('pct-bar').style.width = `${Math.min(100, pctSalary)}%`;
+      document.getElementById('pct-progressbar').setAttribute('aria-valuenow', String(Math.round(Math.min(100, pctSalary))));
+    }
+
+    function clearInputs() {
+      document.getElementById('item-name').value = '';
+      document.getElementById('item-price').value = '';
+      document.getElementById('installments').value = '1';
+      setValidation('');
+      calculate();
+    }
+
+    function copySummary() {
+      const salary = parseFloat(document.getElementById('salary').value) || 0;
+      const price = parseFloat(document.getElementById('item-price').value) || 0;
+      if (salary <= 0 || price <= 0) { showToast(t('toastPriceFirst')); return; }
+      const name = document.getElementById('item-name').value.trim() || t('thisPurchase');
+      const inst = parseInt(document.getElementById('installments').value, 10) || 1;
+      const instText = document.getElementById('res-installment').textContent;
+      const headline = document.getElementById('result-headline').textContent;
+      const days = document.getElementById('res-days').textContent;
+      const pct = document.getElementById('pct-salary').textContent;
+      const y12 = document.getElementById('res-yield').textContent;
+      const text = t('shareHeader')(name, fmtBRL(price), headline, days, pct, y12, inst > 1 ? instText : t('cashOption'), t('shareClosing'));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(t('toastCopied'))).catch(() => showToast(t('toastCopyErr')));
+      } else {
+        showToast(t('toastCopyErr'));
+      }
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch { return []; }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      const items = getHistory();
+      if (items.length === 0) {
+        list.innerHTML = `<p class="italic text-slate-400">${t('historyEmpty')}</p>`;
+        return;
+      }
+      list.innerHTML = items.map(it => {
+        const instBadge = it.inst && it.inst > 1 ? ` • ${it.inst}x` : '';
+        const dateBadge = it.date ? `<span class="text-[10px] text-slate-400 block">${escapeHtml(it.date)}</span>` : '';
+        return `
+        <div class="flex items-center justify-between gap-2 bg-app-bg border border-app-border rounded-xl px-3.5 py-2.5">
+          <div class="min-w-0">
+            <p class="font-bold text-slate-100 truncate">${escapeHtml(it.name)}</p>
+            <p class="text-[11px] text-slate-300">${fmtBRL(it.price)}${instBadge} • ${escapeHtml(it.hoursText)}</p>
+            ${dateBadge}
+          </div>
+          <span class="text-[11px] font-bold text-amber-300 shrink-0">${escapeHtml(it.pct)}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function saveToHistory() {
+      const salary = parseFloat(document.getElementById('salary').value) || 0;
+      const price = parseFloat(document.getElementById('item-price').value) || 0;
+      if (salary <= 0 || price <= 0) { showToast(t('toastSaveFirst')); return; }
+      const name = document.getElementById('item-name').value.trim() || t('unnamedItem');
+      const inst = parseInt(document.getElementById('installments').value, 10) || 1;
+      const loc = currentLang === 'en' ? 'en-US' : currentLang === 'es' ? 'es-ES' : 'pt-BR';
+      const nowStr = new Date().toLocaleString(loc, { dateStyle: 'short', timeStyle: 'short' });
+      const items = getHistory();
+      items.unshift({
+        name,
+        price,
+        inst,
+        date: nowStr,
+        hoursText: document.getElementById('result-headline').textContent,
+        pct: document.getElementById('pct-salary').textContent
+      });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 15)));
+      renderHistory();
+      showToast(t('toastSaved'));
+    }
+
+    function clearHistory() {
+      if (getHistory().length === 0) return;
+      if (!confirm(t('confirmClearHistory'))) return;
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+      showToast(t('toastHistCleared'));
+    }
+
     function applyLanguage(lang) {
       if (!I18N[lang]) lang = 'pt';
       currentLang = lang;
       localStorage.setItem(LANG_KEY, lang);
       document.documentElement.lang = t('htmlLang');
 
-      // Atualiza botões PT / EN / ES
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const active = btn.getAttribute('data-lang') === lang;
         btn.className = active
-          ? 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer'
-          : 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer';
+          ? 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400'
+          : 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400';
       });
-
-      const isLTG = document.title.includes('Legião Técnica');
-
-      // Navbar
-      const navSub = document.querySelector('nav .tracking-widest');
-      if (navSub) navSub.textContent = isLTG ? t('navSubLTG') : t('navRoleJM');
-      const manualBtnSpan = document.querySelector('#btn-open-manual span:last-child');
-      if (manualBtnSpan) manualBtnSpan.textContent = t('navManual');
-      const installBtnSpan = document.querySelector('#btn-open-install span:last-child');
-      if (installBtnSpan) installBtnSpan.textContent = t('navInstall');
-      const appsLinkDesktop = document.querySelector('nav a[href*="apps.legiaotecnica"] span.hidden');
-      if (appsLinkDesktop) appsLinkDesktop.textContent = t('navApps');
-      const appsLinkMobile = document.querySelector('nav a[href*="apps.legiaotecnica"] span.sm\\:hidden');
-      if (appsLinkMobile) appsLinkMobile.textContent = t('navAppsShort');
-
-      // Hero
-      const badge = document.querySelector('header .rounded-full');
-      if (badge) badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ${isLTG ? t('badgeLTG') : t('badgeJM')}`;
-      const heroSub = document.querySelector('header p');
-      if (heroSub) heroSub.innerHTML = t('heroSubtitle');
-
-      // Passo 1 & 2 & Resultado & Histórico
-      const sections = document.querySelectorAll('main > section');
-      if (sections[0]) {
-        const spans = sections[0].querySelectorAll('span.uppercase');
-        if (spans[0]) spans[0].textContent = t('step1Eyebrow');
-        if (spans[1]) spans[1].textContent = t('hourlyRateLabel');
-        const h2 = sections[0].querySelector('h2');
-        if (h2) h2.textContent = t('step1Title');
-        const hourBtns = sections[0].querySelectorAll('button[onclick^="setHours"]');
-        if (hourBtns[0]) hourBtns[0].textContent = t('btn160');
-        if (hourBtns[1]) hourBtns[1].textContent = t('btn176');
-        if (hourBtns[2]) hourBtns[2].textContent = t('btn220');
-      }
-      if (sections[1]) {
-        const sp = sections[1].querySelector('span.uppercase');
-        if (sp) sp.textContent = t('step2Eyebrow');
-        const h2 = sections[1].querySelector('h2');
-        if (h2) h2.textContent = t('step2Title');
-        const saveBtn = sections[1].querySelector('button[onclick="saveToHistory()"]');
-        if (saveBtn) saveBtn.textContent = t('btnSaveHistory');
-      }
-      if (sections[2]) {
-        const impactSp = sections[2].querySelector('.text-center span.uppercase');
-        if (impactSp) impactSp.textContent = t('impactEyebrow');
-        const pctLabel = sections[2].querySelector('#pct-salary')?.previousElementSibling;
-        if (pctLabel) pctLabel.textContent = t('salaryPctLabel');
-        const resLabels = sections[2].querySelectorAll('.grid span.uppercase');
-        if (resLabels[0]) resLabels[0].textContent = t('resDaysLabel');
-        if (resLabels[1]) resLabels[1].textContent = t('resInstLabel');
-        if (resLabels[2]) resLabels[2].textContent = t('resYieldLabel');
-        const copyBtn = sections[2].querySelector('button[onclick="copySummary()"]');
-        if (copyBtn) copyBtn.textContent = t('btnCopySummary');
-        const clrBtn = sections[2].querySelector('button[onclick="clearInputs()"]');
-        if (clrBtn) clrBtn.textContent = t('btnClear');
-      }
-      if (sections[3]) {
-        const h2 = sections[3].querySelector('h2');
-        if (h2) h2.textContent = t('historyTitle');
-        const clrH = sections[3].querySelector('button[onclick="clearHistory()"]');
-        if (clrH) clrH.textContent = t('btnClearHistory');
-      }
-
-      // Labels e Placeholders
-      const lblSal = document.querySelector('label[for="salary"]');
-      if (lblSal) lblSal.textContent = t('salaryLabel');
-      const inpSal = document.getElementById('salary');
-      if (inpSal) inpSal.placeholder = t('salaryPlaceholder');
-      const lblHrs = document.querySelector('label[for="hours-month"]');
-      if (lblHrs) lblHrs.textContent = t('hoursLabel');
-      const lblName = document.querySelector('label[for="item-name"]');
-      if (lblName) lblName.textContent = t('itemNameLabel');
-      const inpName = document.getElementById('item-name');
-      if (inpName) inpName.placeholder = t('itemNamePlaceholder');
-      const lblPrice = document.querySelector('label[for="item-price"]');
-      if (lblPrice) lblPrice.textContent = t('itemPriceLabel');
-      const inpPrice = document.getElementById('item-price');
-      if (inpPrice) inpPrice.placeholder = t('itemPricePlaceholder');
-      const lblInst = document.querySelector('label[for="installments"]');
-      if (lblInst) lblInst.textContent = t('installmentsLabel');
-      const opt1 = document.querySelector('#installments option[value="1"]');
-      if (opt1) opt1.textContent = t('cashOption');
-      const lblYield = document.querySelector('label[for="yield-rate"]');
-      if (lblYield) lblYield.textContent = t('yieldRateLabel');
-
-      // Rodapé
-      const f = document.querySelector('footer');
-      if (f) {
-        const eye = f.querySelector('span.uppercase.tracking-widest');
-        if (eye) eye.textContent = isLTG ? t('footerEyebrowLTG') : t('footerEyebrowJM');
-        const roleP = f.querySelector('h3 + p');
-        if (roleP) roleP.textContent = isLTG ? t('footerDescLTG') : t('footerRoleJM');
-        const privP = f.querySelector('.rounded-xl.text-\\[11px\\]');
-        if (privP) privP.textContent = isLTG ? t('footerPrivacyLTG') : t('footerPrivacyJM');
-        const rights = f.querySelector('.border-t.border-slate-800\\/80 > span');
-        if (rights) rights.textContent = isLTG ? t('rightsLTG') : t('rightsJM');
-        if (isLTG) {
-          const links = f.querySelectorAll('.grid a');
-          if (links[0]) links[0].textContent = t('footerSite');
-          if (links[1]) links[1].textContent = t('footerCard');
-          if (links[3]) links[3].textContent = t('footerWhatsLTG');
-        }
-        document.querySelectorAll('.legal-trigger').forEach(b => {
-          const k = b.dataset.legal;
-          if (k === 'lgpd') b.textContent = t('legalLgpd');
-          if (k === 'termos') b.textContent = t('legalTerms');
-          if (k === 'privacidade') b.textContent = t('legalPrivacy');
-          if (k === 'cookies') b.textContent = t('legalCookies');
-        });
-      }
-
-      // Modal Manual
-      const mm = document.getElementById('manual-modal');
-      if (mm) {
-        const mt = document.getElementById('manual-modal-title');
-        if (mt) mt.textContent = t('manualTitle');
-        const h4s = mm.querySelectorAll('h4');
-        if (h4s[0]) h4s[0].textContent = t('manualObjTitle');
-        if (h4s[0]?.nextElementSibling) h4s[0].nextElementSibling.innerHTML = t('manualObjText');
-        if (h4s[1]) h4s[1].textContent = t('manualStepsTitle');
-        const lis = mm.querySelectorAll('ol li');
-        if (lis[0]) lis[0].innerHTML = t('manualStep1');
-        if (lis[1]) lis[1].innerHTML = t('manualStep2');
-        if (lis[2]) lis[2].innerHTML = t('manualStep3');
-        const cards = mm.querySelectorAll('.grid > div');
-        if (cards[0]) {
-          cards[0].children[0].textContent = t('manualPrivTitle');
-          cards[0].children[1].innerHTML = t('manualPrivText');
-        }
-        if (cards[1]) {
-          cards[1].children[0].textContent = t('manualShareTitle');
-          cards[1].children[1].innerHTML = t('manualShareText');
-        }
-        const okM = mm.querySelector('button[onclick="closeManual()"].w-full');
-        if (okM) okM.textContent = t('manualBtnOk');
-      }
-
-      // Modal Instalar App
-      const im = document.getElementById('install-modal');
-      if (im) {
-        const h3 = im.querySelector('h3');
-        if (h3) h3.textContent = t('installTitle');
-        const sub = im.querySelector('h3 + p');
-        if (sub) sub.textContent = t('installSub');
-        const ps = im.querySelectorAll('.bg-app-bg p.text-slate-400');
-        if (ps[0]) ps[0].innerHTML = t('installAndroid');
-        if (ps[1]) ps[1].innerHTML = t('installIos');
-        const okI = im.querySelector('button[onclick="closeInstallModal()"].w-full');
-        if (okI) okI.textContent = t('installBtnOk');
-      }
-
-      const okL = document.querySelector('#legal-modal button[onclick="closeLegal()"].bg-amber-500');
-      if (okL) okL.textContent = t('legalBtnOk');
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (t(key)) el.textContent = t(key);
+        const val = t(key);
+        if (typeof val === 'string') el.textContent = val;
       });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        const val = t(key);
+        if (typeof val === 'string') el.innerHTML = val;
+      });
+
+      document.getElementById('salary').placeholder = t('salaryPlaceholder');
+      document.getElementById('item-name').placeholder = t('itemNamePlaceholder');
+      document.getElementById('item-price').placeholder = t('itemPricePlaceholder');
 
       calculate();
       renderHistory();
@@ -1174,15 +1052,22 @@ Simule também: ${window.location.href}`;
       btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
     });
 
-    // Aplica o idioma salvo ao abrir a página
-    document.addEventListener('DOMContentLoaded', () => {
-      applyLanguage(currentLang);
+    document.querySelectorAll('.legal-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const doc = (I18N[currentLang].legal || I18N.pt.legal)[btn.dataset.legal];
+        if (!doc) return;
+        document.getElementById('legal-modal-title').textContent = doc.title;
+        document.getElementById('legal-modal-body').innerHTML = doc.body;
+        const m = document.getElementById('legal-modal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+      });
     });
 
+    ['salary', 'hours-month', 'item-price', 'installments', 'yield-rate'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calculate);
+    });
 
-    // =========================================================================
-    // BACKUP E RESTAURAÇÃO MANUAL EM JSON (localStorage)
-    // =========================================================================
+    // Backup e Restauração JSON
     (function() {
       const btnExport = document.getElementById('btn-export-backup');
       const btnImport = document.getElementById('btn-import-backup');
@@ -1195,47 +1080,42 @@ Simule também: ${window.location.href}`;
           const val = localStorage.getItem(k);
           if (val !== null) snapshot[k] = val;
         });
-
         const payload = {
           app: 'Vale-a-Pena',
-          version: '1.0',
+          version: '1.1',
           exportedAt: new Date().toISOString(),
           data: snapshot
         };
-
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        const dateStr = new Date().toISOString().slice(0, 10);
         a.href = url;
-        a.download = `backup-vale-a-pena-${dateStr}.json`;
+        a.download = `backup-vale-a-pena-${new Date().toISOString().slice(0, 10)}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-
         showToast(t('backupSaved'));
       });
 
       btnImport.addEventListener('click', () => inputImport.click());
-
       inputImport.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (!parsed || parsed.app !== 'Vale-a-Pena' || typeof parsed.data !== 'object') {
-              throw new Error('Formato inválido');
+            if (!parsed || parsed.app !== 'Vale-a-Pena' || typeof parsed.data !== 'object' || parsed.data === null) {
+              throw new Error('Invalid');
             }
+            const allowedKeys = [STORAGE_KEY, HISTORY_KEY, LANG_KEY];
             Object.entries(parsed.data).forEach(([k, v]) => {
-              if (typeof v === 'string') localStorage.setItem(k, v);
+              if (allowedKeys.includes(k) && typeof v === 'string') localStorage.setItem(k, v);
             });
             showToast(t('backupRestored'));
-            setTimeout(() => window.location.reload(), 1000);
-          } catch (err) {
+            setTimeout(() => window.location.reload(), 900);
+          } catch {
             showToast(t('backupInvalid'));
           } finally {
             inputImport.value = '';
@@ -1245,6 +1125,64 @@ Simule também: ${window.location.href}`;
       });
     })();
 
+    // Fechar modais ao clicar fora ou pressionar ESC
+    ['manual-modal', 'install-modal', 'legal-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', (e) => {
+        if (e.target === el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['manual-modal', 'install-modal', 'legal-modal'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && !el.classList.contains('hidden')) { el.classList.add('hidden'); el.classList.remove('flex'); }
+        });
+      }
+    });
+
+    // Segurança Anti-Cópia (desestímulo à cópia casual)
+    (function() {
+      let lastProtectWarn = 0;
+      const notifyProtected = () => {
+        const now = Date.now();
+        if (now - lastProtectWarn < 2500) return;
+        lastProtectWarn = now;
+        let badge = document.getElementById('protect-toast');
+        if (!badge) {
+          badge = document.createElement('div');
+          badge.id = 'protect-toast';
+          badge.style.cssText = 'position:fixed;top:76px;right:16px;z-index:60;background:rgba(15,23,42,0.95);border:1px solid rgba(245,158,11,0.5);color:#FDE68A;padding:8px 14px;border-radius:12px;font-size:12px;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,0.5);transition:opacity 0.25s;';
+          document.body.appendChild(badge);
+        }
+        badge.textContent = t('protectMsg');
+        badge.style.opacity = '1';
+        clearTimeout(badge._t);
+        badge._t = setTimeout(() => { badge.style.opacity = '0'; }, 2000);
+      };
+      document.addEventListener('contextmenu', (e) => {
+        if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); notifyProtected(); }
+      });
+      document.addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+        const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+        if (e.key === 'F12' || (!inInput && (e.ctrlKey || e.metaKey) && ['u', 's', 'p', 'c'].includes(k)) || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k))) {
+          e.preventDefault(); notifyProtected();
+        }
+      });
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) {
+          if (saved.salary) document.getElementById('salary').value = saved.salary;
+          if (saved.hoursMonth) document.getElementById('hours-month').value = saved.hoursMonth;
+          if (saved.rate !== undefined) document.getElementById('yield-rate').value = Number(saved.rate).toFixed(2);
+        }
+      } catch {}
+      applyLanguage(currentLang);
+    });
   </script>
 </body>
 </html>
